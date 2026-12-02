@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="面向 Raft 成员变更、TCP 拥塞控制与 SWIM 故障检测的确定性分布式系统故障实验台。">
+    <title>Netcraft / 分布式网络故障实验台</title>
+    <script type="module" crossorigin src="./assets/index-DS4A80Ye.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-X3vNIloH.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="wordmark" href="#raft" aria-label="Netcraft 首页" data-i18n-aria-label="header.homeAria"><span class="mark" aria-hidden="true"></span>Netcraft<span class="wordmark-detail">/ sim</span></a>
+        <nav class="lab-tabs" aria-label="实验室导航" data-i18n-aria-label="header.labsAria" role="tablist">
+          <button id="tab-raft" type="button" role="tab" aria-selected="true" aria-controls="raft-lab" data-i18n="header.tabRaft">Raft 共识实验室</button>
+          <button id="tab-tcp" type="button" role="tab" aria-selected="false" aria-controls="tcp-lab" tabindex="-1" data-i18n="header.tabTcp">TCP 拥塞实验室</button>
+          <button id="tab-swim" type="button" role="tab" aria-selected="false" aria-controls="swim-lab" tabindex="-1" data-i18n="header.tabSwim">SWIM Gossip 实验室</button>
+        </nav>
+        <div class="lab-tools">
+          <button id="guided-open" type="button" aria-controls="guided" aria-expanded="false" data-i18n="header.guidedOpen">引导实验</button>
+          <button id="report-download" type="button" data-i18n="header.exportReport">导出报告</button>
+          <button id="lang-toggle" type="button" class="lang-toggle" data-lang-toggle data-lang="zh" aria-label="切换界面语言为 English" title="切换界面语言为 English"><span class="lang-option" data-lang-opt="zh" data-active="true">中文</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang-opt="en" data-active="false">EN</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <noscript><p class="noscript" data-i18n="page.noscript">请启用 JavaScript 以运行分布式网络与 TCP 仿真实验。</p></noscript>
+      <section id="raft-lab" role="tabpanel" aria-labelledby="tab-raft">
+        <div class="lab-heading">
+          <div><h1 data-i18n="raft.title">Raft 共识实验室</h1><p data-i18n="raft.subtitle">注入网络与节点故障，观察集群如何就单一日志历史达成一致。</p></div>
+          <div class="run-controls" aria-label="Raft 仿真控制" data-i18n-aria-label="raft.playbackAria">
+            <output id="raft-time" aria-label="仿真时钟" data-i18n-aria-label="common.simTimeAria">0.000 s</output>
+            <select id="raft-speed" aria-label="播放倍速" data-i18n-aria-label="common.speedAria"><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button id="raft-step" type="button" data-i18n="common.step">单步</button>
+            <button id="raft-run" class="primary" type="button">暂停</button>
+          </div>
+        </div>
+        <div class="upper-grid">
+          <section class="panel topology-panel" aria-labelledby="topology-title">
+            <div class="panel-heading"><h2 id="topology-title" data-i18n="raft.topologyTitle">集群拓扑</h2><output id="raft-state" class="reading">等待选举</output></div>
+            <div class="topology-stage">
+              <canvas id="topology" aria-label="集群拓扑与报文飞行视图" data-i18n-aria-label="raft.topologyAria" aria-describedby="topology-help"></canvas>
+              <p id="topology-help" class="topology-help" data-i18n="raft.topologyHelp">点击节点可宕机或重启；从一个节点拖拽到另一个节点可切断单向链路。</p>
+            </div>
+            <div class="legend packet-legend" aria-label="报文类型" data-i18n-aria-label="raft.packetTypesAria">
+              <span><i class="pkt-append"></i>AppendEntries</span><span><i class="pkt-vote"></i>RequestVote</span>
+              <span><i class="pkt-pre"></i>PreVote</span><span><i class="pkt-snapshot"></i>InstallSnapshot</span>
+              <span><i class="pkt-client"></i>ClientOp</span>
+            </div>
+            <div id="node-controls" class="node-controls" aria-label="节点宕机或重启控制" data-i18n-aria-label="raft.nodeControlsAria"></div>
+            <div id="raft-membership" class="membership">
+              <div><h3 data-i18n="raft.votingConfigTitle">投票成员配置</h3><output id="raft-config"></output><p id="raft-electorate"></p></div>
+              <div class="preset-row"><button type="button" id="member-add" data-i18n="raft.addNode">新增节点</button><select id="member-target" aria-label="选择要移除的投票节点" data-i18n-aria-label="raft.removeVoterAria"></select><button type="button" id="member-remove" data-i18n="raft.removeNode">移除节点</button></div>
+            </div>
+          </section>
+          <aside class="panel controls" aria-labelledby="fault-title">
+            <div class="panel-heading"><h2 id="fault-title" data-i18n="raft.faultTitle">故障注入控制</h2></div>
+            <div class="settings-pair">
+              <label><span data-i18n="common.nodes">节点数</span><select id="raft-size" name="nodes"><option>3</option><option selected>5</option><option>7</option></select></label>
+              <label><span data-i18n="common.seed">随机种子</span><input id="raft-seed" name="seed" type="number" inputmode="numeric" value="42" min="0" max="4294967295" required></label>
+              <button id="raft-reset" type="button" data-i18n="common.reset">重置</button>
+            </div>
+            <div class="control-group">
+              <h3 data-i18n="raft.directedLinks">有向链路分区</h3>
+              <div class="preset-row">
+                <button id="asymmetric" type="button" data-i18n="raft.asymmetric">非对称分区</button>
+                <button id="minority" type="button" data-i18n="raft.minority">少数派隔离</button>
+                <button id="heal" type="button" data-i18n="raft.healAll">全部恢复</button>
+              </div>
+              <div class="link-fields">
+                <select id="link-from" aria-label="源节点" data-i18n-aria-label="raft.linkFromAria"></select><span aria-hidden="true">→</span>
+                <select id="link-to" aria-label="目标节点" data-i18n-aria-label="raft.linkToAria"></select>
+                <button id="link-toggle" type="button">切断链路</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="slider"><span data-i18n="common.packetLoss">随机丢包率</span><output id="raft-drop-value" for="raft-drop">0%</output><input id="raft-drop" name="drop" type="range" min="0" max="60" value="0"></label>
+              <label class="slider"><span data-i18n="raft.baseLatency">基础延迟</span><output id="raft-latency-value" for="raft-latency">28 ms</output><input id="raft-latency" name="latency" type="range" min="1" max="240" value="28"></label>
+              <label class="check"><input id="prevote" type="checkbox" checked><span data-i18n="raft.enablePreVote">启用 PreVote 预投票</span></label>
+            </div>
+            <p id="fault-feedback" class="feedback" aria-live="polite"></p>
+          </aside>
+        </div>
+        <div class="lower-grid">
+          <section class="panel log-panel" aria-labelledby="log-title">
+            <div class="panel-heading"><h2 id="log-title" data-i18n="raft.logTitle">复制日志</h2><output id="log-tip" class="reading">索引 0</output></div>
+            <div class="table-scroll"><table id="log-table"><caption class="visually-hidden" data-i18n="raft.logCaption">各节点日志索引与提交状态</caption><thead></thead><tbody></tbody></table></div>
+            <div class="legend log-legend"><span><i class="committed"></i><span data-i18n="raft.logCommitted">已提交</span></span><span><i class="uncommitted"></i><span data-i18n="raft.logUncommitted">未提交</span></span><span><i class="compacted"></i><span data-i18n="raft.logCompacted">已快照压缩</span></span></div>
+          </section>
+          <section class="panel verification-panel" aria-labelledby="verify-title">
+            <div class="panel-heading"><h2 id="verify-title" data-i18n="raft.verifyTitle">形式化验证</h2><output id="verify-overall" class="reading">等待中</output></div>
+            <ul id="invariants" class="invariant-list"></ul>
+            <div id="linear-trace" class="result-trace" hidden></div>
+          </section>
+        </div>
+        <div class="utility-grid">
+          <section class="panel" aria-labelledby="client-title">
+            <div class="panel-heading"><h2 id="client-title" data-i18n="raft.clientTitle">客户端负载</h2></div>
+            <form id="client-form" class="client-form">
+              <label><span data-i18n="raft.operation">操作类型</span><select id="client-operation" name="operation"><option>Put</option><option>Get</option><option>CAS</option><option>Append</option></select></label>
+              <label><span data-i18n="raft.key">键 (Key)</span><input id="client-key" name="key" value="balance" autocomplete="off" required></label>
+              <label><span data-i18n="raft.getProtocol">Get 读协议</span><select id="client-read-mode"><option value="read-index" data-i18n="raft.readIndex">ReadIndex 线性读</option><option value="log" data-i18n="raft.loggedBarrier">日志屏障读</option></select></label>
+              <label id="client-value-field"><span data-i18n="raft.value">值 (Value)</span><input id="client-value" name="value" value="10" autocomplete="off"></label>
+              <div id="cas-fields" hidden>
+                <label><span data-i18n="raft.expectedValue">期望原值</span><input id="client-expected" name="expected" autocomplete="off"></label>
+                <label class="check"><input id="client-absent" type="checkbox" checked><span data-i18n="raft.expectAbsent">期望键不存在</span></label>
+              </div>
+              <button type="submit" data-i18n="raft.submit">提交请求</button>
+              <label class="check"><input id="workload" type="checkbox"><span data-i18n="raft.generateWorkload">自动生成负载</span></label>
+            </form>
+            <p id="client-feedback" class="feedback" aria-live="polite">提交一次 KV 操作，或开启确定性负载生成器。</p>
+          </section>
+          <section class="panel" aria-labelledby="trace-title">
+            <div class="panel-heading trace-heading">
+              <h2 id="trace-title" data-i18n="raft.traceTitle">事件追踪</h2>
+              <select id="trace-type" aria-label="追踪来源" data-i18n-aria-label="raft.traceSourceAria"><option value="events" data-i18n="raft.traceEvents">协议事件</option><option value="packets" data-i18n="raft.tracePackets">报文飞行</option><option value="client" data-i18n="raft.traceClient">客户端历史</option></select>
+              <select id="packet-filter" aria-label="报文结果筛选" data-i18n-aria-label="raft.packetOutcomeAria" hidden><option value="all" data-i18n="raft.outcomeAll">全部结果</option><option value="delivered" data-i18n="raft.outcomeDelivered">已送达</option><option value="lost" data-i18n="raft.outcomeLost">随机丢失</option><option value="partition" data-i18n="raft.outcomePartition">被分区拦截</option><option value="offline" data-i18n="raft.outcomeOffline">节点离线</option><option value="in-flight" data-i18n="raft.outcomeInFlight">传输中</option></select>
+            </div>
+            <div id="trace-rows" class="trace-rows" tabindex="0" aria-label="时间线记录" data-i18n-aria-label="raft.traceRowsAria"></div>
+            <div class="trace-paging">
+              <output id="trace-range" class="reading">暂无记录</output>
+              <button id="trace-newer" type="button" data-i18n="raft.traceNewer">较新</button><button id="trace-older" type="button" data-i18n="raft.traceOlder">较早</button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="tcp-lab" role="tabpanel" aria-labelledby="tab-tcp" hidden>
+        <div class="lab-heading">
+          <div><h1 data-i18n="tcp.title">TCP 拥塞实验室</h1><p data-i18n="tcp.subtitle">在共享 DropTail 瓶颈链路上对比 TCP Reno 与 CUBIC 的拥塞控制行为。</p></div>
+          <div class="run-controls" aria-label="TCP 仿真控制" data-i18n-aria-label="tcp.playbackAria">
+            <output id="tcp-time" aria-label="仿真时钟" data-i18n-aria-label="common.simTimeAria">0.000 s</output>
+            <select id="tcp-speed" aria-label="播放倍速" data-i18n-aria-label="common.speedAria"><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button id="tcp-step" type="button" data-i18n="common.step">单步</button>
+            <button id="tcp-run" class="primary" type="button">暂停</button>
+          </div>
+        </div>
+        <div class="upper-grid">
+          <section class="panel tcp-panel" aria-labelledby="chart-title">
+            <div class="panel-heading"><h2 id="chart-title" data-i18n="tcp.chartTitle">拥塞时序图</h2><output id="chart-reading" class="reading">实时</output></div>
+            <div class="legend tcp-legend"><span><i class="pkt-append"></i>Reno</span><span><i class="pkt-pre"></i>CUBIC</span><span><i class="dashed"></i>ssthresh</span><span><i class="pkt-snapshot"></i><span data-i18n="tcp.legendQueue">队列占用</span></span><span><i class="loss-tick"></i><span data-i18n="tcp.legendLoss">检测到丢包</span></span></div>
+            <canvas id="tcp-chart" aria-label="拥塞窗口、吞吐量与瓶颈队列对齐时序图" data-i18n-aria-label="tcp.chartAria"></canvas>
+          </section>
+          <aside class="panel controls" aria-labelledby="bottleneck-title">
+            <div class="panel-heading"><h2 id="bottleneck-title" data-i18n="tcp.bottleneckTitle">瓶颈链路参数</h2></div>
+            <div class="settings-pair tcp-settings">
+              <label><span data-i18n="tcp.flows">流配置</span><select id="tcp-mode" name="mode"><option value="both" data-i18n="tcp.flowBoth">Reno 与 CUBIC 并行</option><option value="reno" data-i18n="tcp.flowReno">仅 Reno</option><option value="cubic" data-i18n="tcp.flowCubic">仅 CUBIC</option></select></label>
+              <button id="tcp-reset" type="button" data-i18n="common.reset">重置</button>
+            </div>
+            <div class="control-group">
+              <label class="slider"><span data-i18n="tcp.bandwidth">链路带宽</span><output id="tcp-bandwidth-value" for="tcp-bandwidth">12 Mb/s</output><input id="tcp-bandwidth" name="bandwidth" type="range" min="1" max="100" value="12"></label>
+              <label class="slider"><span data-i18n="tcp.baseRtt">基础 RTT</span><output id="tcp-rtt-value" for="tcp-rtt">85 ms</output><input id="tcp-rtt" name="rtt" type="range" min="10" max="360" value="85"></label>
+              <label class="slider"><span data-i18n="tcp.buffer">DropTail 缓冲区</span><output id="tcp-buffer-value" for="tcp-buffer">48 个报文</output><input id="tcp-buffer" name="buffer" type="range" min="0" max="240" value="48"></label>
+              <label class="slider"><span data-i18n="tcp.randomLoss">随机丢包率</span><output id="tcp-loss-value" for="tcp-loss">0%</output><input id="tcp-loss" name="loss" type="range" min="0" max="10" step="0.1" value="0"></label>
+            </div>
+            <div class="control-group">
+              <button id="burst" type="button" data-i18n="tcp.burstBtn">注入 250 ms 突发丢包</button>
+              <p id="tcp-feedback" class="feedback" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+        <div class="utility-grid tcp-details">
+          <section class="panel" aria-labelledby="flow-title">
+            <div class="panel-heading"><h2 id="flow-title" data-i18n="tcp.flowTitle">传输流状态</h2></div>
+            <div class="table-scroll"><table id="flow-table"><thead><tr><th data-i18n="tcp.colFlow">流</th><th data-i18n="tcp.colPhase">阶段</th><th>cwnd</th><th>ssthresh</th><th>RTT (ms)</th><th>Mb/s</th></tr></thead><tbody></tbody></table></div>
+          </section>
+          <section class="panel" aria-labelledby="loss-title">
+            <div class="panel-heading"><h2 id="loss-title" data-i18n="tcp.lossTitle">丢包追踪</h2></div>
+            <div id="tcp-loss-rows" class="trace-rows" tabindex="0" aria-label="丢包事件" data-i18n-aria-label="tcp.lossRowsAria"></div>
+          </section>
+        </div>
+      </section>
+      <section id="swim-lab" role="tabpanel" aria-labelledby="tab-swim" hidden>
+        <div class="lab-heading">
+          <div><h1 data-i18n="swim.title">SWIM Gossip 实验室</h1><p data-i18n="swim.subtitle">追踪直接探测与间接协助探测路径，观察各成员如何收敛出自己的成员视图。</p></div>
+          <div class="run-controls" aria-label="SWIM 仿真控制" data-i18n-aria-label="swim.playbackAria">
+            <output id="swim-time" aria-label="仿真时钟" data-i18n-aria-label="common.simTimeAria">0.000 s</output>
+            <select id="swim-speed" aria-label="SWIM 播放倍速" data-i18n-aria-label="swim.speedAria"><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button type="button" id="swim-step" data-i18n="common.step">单步</button><button type="button" id="swim-run" class="primary">暂停</button>
+          </div>
+        </div>
+        <div class="upper-grid">
+          <section class="panel" aria-labelledby="swim-map-title">
+            <div class="panel-heading"><h2 id="swim-map-title" data-i18n="swim.mapTitle">探测与流言拓扑</h2><label class="inline-field"><span data-i18n="swim.observer">观察者</span><select id="swim-observer"></select></label></div>
+            <canvas id="swim-map" aria-label="按当前观察者成员视图着色的探测与 Gossip 路径图" data-i18n-aria-label="swim.mapAria"></canvas>
+            <div class="legend packet-legend"><span><i class="pkt-append"></i><span data-i18n="swim.legendDirect">直接探测</span></span><span><i class="pkt-vote"></i><span data-i18n="swim.legendIndirect">间接探测</span></span><span><i class="pkt-snapshot"></i><span data-i18n="swim.legendGossip">捎带 Gossip</span></span></div>
+            <p id="swim-view" class="feedback"></p>
+          </section>
+          <aside class="panel controls" aria-labelledby="swim-fault-title">
+            <div class="panel-heading"><h2 id="swim-fault-title" data-i18n="swim.faultTitle">成员故障注入</h2></div>
+            <div class="settings-pair">
+              <label><span data-i18n="common.nodes">节点数</span><input id="swim-size" type="number" min="8" max="20" value="12" required></label>
+              <label><span data-i18n="common.seed">随机种子</span><input id="swim-seed" type="number" min="0" max="4294967295" value="42" required></label>
+              <button type="button" id="swim-reset" data-i18n="common.reset">重置</button>
+            </div>
+            <div class="control-group">
+              <div class="preset-row"><label class="inline-field"><span data-i18n="swim.target">目标节点</span><select id="swim-target"></select></label><button id="swim-kill" type="button">终止 N1</button></div>
+              <label class="slider"><span data-i18n="swim.partitionSize">分区规模</span><output id="swim-split-value" for="swim-split">已恢复</output><input id="swim-split" type="range" min="0" max="11" value="0"></label>
+              <label class="slider"><span data-i18n="common.packetLoss">随机丢包率</span><output id="swim-drop-value" for="swim-drop">0%</output><input id="swim-drop" type="range" min="0" max="80" value="0"></label>
+              <label class="slider"><span data-i18n="swim.suspicionWindow">怀疑窗口</span><output id="swim-wait-value" for="swim-wait">4 轮</output><input id="swim-wait" type="range" min="1" max="12" value="4"></label>
+            </div>
+            <p id="swim-feedback" class="feedback" aria-live="polite"></p>
+          </aside>
+        </div>
+        <div class="swim-metrics" id="swim-metrics" aria-label="SWIM 协议指标" data-i18n-aria-label="swim.metricsAria"></div>
+        <section class="panel" aria-labelledby="swim-trace-title">
+          <div class="panel-heading"><h2 id="swim-trace-title" data-i18n="swim.traceTitle">成员变更时间线</h2><output id="swim-traffic"></output></div>
+          <div id="swim-trace" class="trace-rows" aria-label="近期 SWIM 事件" data-i18n-aria-label="swim.traceAria"></div>
+        </section>
+      </section>
+    </main>
+    <aside id="guided" class="guided panel" aria-labelledby="guided-title" hidden>
+      <div class="panel-heading"><h2 id="guided-title" data-i18n="guided.title">引导实验</h2><button type="button" id="guided-close" aria-label="关闭引导实验" data-i18n="common.close" data-i18n-aria-label="guided.closeAria">关闭</button></div>
+      <div class="guided-body">
+        <label><span data-i18n="guided.scenario">实验场景</span><select id="guided-select"></select></label>
+        <p id="guided-brief"></p>
+        <button type="button" id="guided-start" data-i18n="guided.start">开始场景</button>
+        <section id="guided-session" hidden>
+          <h3 id="guided-active"></h3>
+          <output id="guided-score"></output>
+          <ol id="guided-checklist"></ol>
+          <div id="guided-actions"></div>
+        </section>
+        <p id="guided-feedback" role="status"></p>
+      </div>
+    </aside>
+    <p id="report-feedback" class="visually-hidden" role="status"></p>
+  </body>
+</html>

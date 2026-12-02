@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#113743" />
+  <meta name="description" content="在风力驱动的钟工群岛布设扭矩、信号塔与自动货运航线。" />
+  <link rel="icon" href="data:," />
+  <title>Clockwork Isles · 钟工群岛</title>
+  <script type="module" crossorigin src="./assets/index-CUxYZm88.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DpyS1AbQ.css">
+</head>
+<body>
+  <main class="app" aria-label="Clockwork Isles 钟工群岛" data-i18n-aria="meta.appAria">
+    <header class="masthead">
+      <div class="identity">
+        <span class="crest" aria-hidden="true"></span>
+        <h1>Clockwork Isles <small data-i18n="header.subtitle">钟工群岛</small></h1>
+      </div>
+      <dl id="resources" class="resources" aria-label="主港库存" data-i18n-aria="header.resourcesAria"></dl>
+      <div class="mast-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" data-lang-toggle aria-label="切换为 English" title="切换语言（中文 / English）">
+          <span class="lang-opt" data-lang-opt="zh" data-active="true">中文</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en" data-active="false">EN</span>
+        </button>
+        <button id="mute" type="button" aria-pressed="false" title="开启或关闭音效" data-i18n-title="header.muteTitle">声音</button>
+        <button id="open-mode" type="button" data-i18n="header.modes">航程</button>
+        <button id="open-log" type="button" class="log-button" data-i18n="header.log">航海日志</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <section class="seascape" aria-label="等轴航海图" data-i18n-aria="map.seascapeAria">
+        <canvas id="board" aria-label="群岛地图。拖动平移，滚轮缩放，点击选取或建造" data-i18n-aria="map.boardAria" tabindex="0"></canvas>
+        <div class="map-top">
+          <div id="weather" class="weather" aria-label="天气预报" data-i18n-aria="map.weatherAria">
+            <span class="weather-icon" aria-hidden="true">◒</span>
+            <div><strong id="weather-now" data-i18n="weather.clear">晴风</strong><span id="weather-next" data-i18n="map.weatherPreparing">准备观测气象</span></div>
+          </div>
+          <div class="layer-tools" aria-label="图层" data-i18n-aria="map.layersAria">
+            <button type="button" data-layer="chart" aria-pressed="true" data-i18n="layer.chart">海图</button>
+            <button type="button" data-layer="torque" aria-pressed="false" data-i18n="layer.torque">扭矩</button>
+            <button type="button" data-layer="signal" aria-pressed="false" data-i18n="layer.signal">信号</button>
+            <button type="button" data-layer="wind" aria-pressed="false" data-i18n="layer.wind">风向</button>
+          </div>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+        <div class="navigation-tools" aria-label="地图缩放" data-i18n-aria="map.zoomAria">
+          <button id="focus-home" type="button" title="返回主港" aria-label="返回主港" data-i18n-title="map.focusHome" data-i18n-aria="map.focusHome">⌂</button>
+          <button id="zoom-in" type="button" title="放大" aria-label="放大" data-i18n-title="map.zoomIn" data-i18n-aria="map.zoomIn">+</button>
+          <button id="zoom-out" type="button" title="缩小" aria-label="缩小" data-i18n-title="map.zoomOut" data-i18n-aria="map.zoomOut">−</button>
+        </div>
+        <div class="dock-tools">
+          <div id="build-info" class="build-info" aria-live="polite" hidden></div>
+          <div class="chart-actions">
+            <button id="open-library" type="button" title="蓝图库 / B" data-i18n="map.library" data-i18n-title="map.libraryTitle">蓝图库</button>
+            <button id="rotate-stamp" type="button" data-i18n="map.rotateStamp" hidden>旋转 90°</button>
+            <button id="cancel-tool" type="button" data-i18n="map.cancel" hidden>取消</button>
+            <button id="open-help" type="button" aria-label="暂停与快捷键" title="暂停与快捷键 / ?" data-i18n-aria="map.helpAria" data-i18n-title="map.helpTitle">?</button>
+          </div>
+          <div id="palette" class="palette" aria-label="建造工具栏" data-i18n-aria="map.paletteAria"></div>
+        </div>
+        <div class="map-foot">
+          <span id="coordinates">航海图</span>
+          <span data-i18n="map.controlsHint">拖动 / WASD 平移　滚轮缩放</span>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="船长工作台" data-i18n-aria="sidebar.aria">
+        <nav class="rail-tabs" aria-label="船长工具" data-i18n-aria="sidebar.tabsAria">
+          <button type="button" data-panel="charters" aria-pressed="true" data-i18n="tab.charters">契约</button>
+          <button type="button" data-panel="routes" aria-pressed="false" data-i18n="tab.routes">航运</button>
+          <button type="button" data-panel="rival" aria-pressed="false" data-i18n="tab.rival">商团</button>
+          <button type="button" data-panel="inspect" aria-pressed="false" data-i18n="tab.inspect">检视</button>
+        </nav>
+        <section id="charters" class="panel" aria-label="群岛契约" data-i18n-aria="panel.chartersAria"></section>
+        <section id="routes" class="panel" aria-label="航线管理" data-i18n-aria="panel.routesAria" hidden>
+          <div class="panel-title">
+            <h2 data-i18n="routes.title">群岛货运</h2>
+            <label class="auto"><input id="auto-route" type="checkbox" checked /> <span data-i18n="routes.auto">自动</span></label>
+          </div>
+          <div id="fleet"></div>
+          <form id="route-form" class="route-form">
+            <h3 data-i18n="routes.newTitle">新建手动航线</h3>
+            <label><span data-i18n="routes.from">起点</span><select name="from" aria-label="起点码头" data-i18n-aria="routes.fromAria"></select></label>
+            <label><span data-i18n="routes.to">终点</span><select name="to" aria-label="终点码头" data-i18n-aria="routes.toAria"></select></label>
+            <label><span data-i18n="routes.cargo">货物</span><select name="resource" aria-label="货物" data-i18n-aria="routes.cargoAria"></select></label>
+            <label><span data-i18n="routes.priority">优先级</span><select name="priority" aria-label="优先级" data-i18n-aria="routes.priorityAria"><option value="1" data-i18n="routes.priority1">普通</option><option value="2" data-i18n="routes.priority2">加急</option><option value="3" data-i18n="routes.priority3">最高</option></select></label>
+            <button id="submit-route" class="action" type="submit" data-i18n="routes.addButton">添加航线</button>
+          </form>
+          <div id="route-list"></div>
+        </section>
+        <section id="rival" class="panel" aria-label="铁锚商团" data-i18n-aria="panel.rivalAria" hidden></section>
+        <section id="inspect" class="panel" aria-label="检查选中对象" data-i18n-aria="panel.inspectAria" hidden></section>
+        <div class="rail-bottom">
+          <div class="atlas-head">
+            <label for="island-select" data-i18n="rail.overview">总览</label><select id="island-select" aria-label="定位到岛屿" data-i18n-aria="rail.islandSelectAria"></select>
+          </div>
+          <canvas id="minimap" aria-label="点击小地图跳转到目标位置" data-i18n-aria="rail.minimapAria"></canvas>
+          <div id="speeds" class="speeds" aria-label="模拟速度" data-i18n-aria="rail.speedsAria">
+            <button type="button" data-speed="0" title="暂停 / 空格" aria-pressed="false" data-i18n="rail.pause" data-i18n-title="rail.pauseTitle">暂停</button>
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            <button type="button" data-speed="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <noscript><p class="no-script" data-i18n="meta.noscript">Clockwork Isles 需要 JavaScript 绘制海图和运行群岛模拟。</p></noscript>
+  </main>
+  <dialog id="mode" aria-labelledby="mode-title">
+    <div class="atlas-banner">
+      <div><span class="atlas-subtitle" data-i18n="mode.subtitle">Clockwork Isles</span><h2 id="mode-title" data-i18n="mode.title">钟工群岛</h2>
+        <p data-i18n="mode.tagline">借风驱动工场，穿过海雾，争取群岛通航权。</p></div>
+      <button id="mode-lang-toggle" class="lang-toggle lang-toggle--banner" type="button" aria-label="切换为 English" title="切换语言（中文 / English）">
+        <span class="lang-opt" data-lang-opt="zh" data-active="true">中文</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en" data-active="false">EN</span>
+      </button>
+      <canvas id="cover-chart" width="490" height="200" aria-hidden="true"></canvas>
+    </div>
+    <div class="dialog-body">
+      <div class="mode-choices">
+        <button id="choose-campaign" type="button" aria-expanded="false"><strong data-i18n="mode.campaignTitle">战役模式</strong><span data-i18n="mode.campaignSub">五张海图 · 金银铜印</span></button>
+        <button id="start-sandbox" type="button"><strong data-i18n="mode.sandboxTitle">自由沙盒</strong><span data-i18n="mode.sandboxSub">种子群岛 · 无尽建设</span></button>
+      </div>
+      <div id="campaign-shelf" hidden>
+        <fieldset id="mission-list"><legend data-i18n="mode.selectVoyage">选择航程</legend></fieldset>
+        <p id="mission-brief"></p>
+        <button id="start-mission" class="action" type="button" data-i18n="mode.startMission">开始任务</button>
+      </div>
+      <footer class="atlas-footer"><button id="resume-local" type="button" data-i18n="mode.resumeLocal" hidden>读取本机航程</button>
+        <form method="dialog"><button class="quiet" type="submit" data-i18n="mode.returnChart">返回海图</button></form></footer>
+      <p id="mode-status" role="status" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-body">
+      <header><h2 id="library-title" data-i18n="library.title">工程蓝图库</h2><form method="dialog"><button type="submit" data-i18n="library.close">关闭</button></form></header>
+      <div class="library-tools"><button id="begin-copy" type="button" class="action" data-i18n="library.beginCopy">框选复制</button>
+        <span data-i18n="library.copyDesc">拖过建筑群的两个对角，保存布局。</span></div>
+      <div id="blueprint-list"></div>
+      <form id="capture-form" hidden><label for="blueprint-name" data-i18n="library.nameLabel">图纸名称</label>
+        <div class="input-line"><input id="blueprint-name" maxlength="40" required /><button class="action" data-i18n="library.saveButton">保存图纸</button></div></form>
+      <details id="blueprint-transfer"><summary data-i18n="library.transferSummary">导入 / 导出图纸</summary>
+        <label for="blueprint-json" data-i18n="library.jsonLabel">蓝图 JSON</label><textarea id="blueprint-json" rows="3" maxlength="16384" spellcheck="false"></textarea>
+        <button id="import-blueprint" type="button" data-i18n="library.importButton">导入到本机库</button></details>
+      <p id="library-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title"><div class="dialog-body">
+    <header><h2 id="help-title" data-i18n="help.title">暂停 · 驾驶手册</h2><form method="dialog"><button type="submit" data-i18n="help.close">返回海图</button></form></header>
+    <dl class="reading help-keys">
+      <div><dt data-i18n="help.panLabel">平移海图</dt><dd data-i18n="help.panKeys">拖动 / WASD / 方向键</dd></div><div><dt data-i18n="help.zoomLabel">以指针为中心缩放</dt><dd data-i18n="help.zoomKeys">滚轮</dd></div>
+      <div><dt data-i18n="help.buildLabel">选择单座建筑</dt><dd data-i18n="help.buildKeys">1–8</dd></div><div><dt data-i18n="help.blueprintLabel">打开蓝图库 / 框选复制</dt><dd data-i18n="help.blueprintKeys">B / C</dd></div>
+      <div><dt data-i18n="help.rotateLabel">旋转整组蓝图 / 取消</dt><dd data-i18n="help.rotateKeys">R / Esc 或右键</dd></div>
+      <div><dt data-i18n="help.pauseLabel">暂停或恢复模拟</dt><dd data-i18n="help.pauseKeys">空格</dd></div><div><dt data-i18n="help.manualLabel">开合手册</dt><dd data-i18n="help.manualKeys">?</dd></div>
+    </dl>
+  </div></dialog>
+  <dialog id="log" aria-labelledby="log-title">
+    <div class="dialog-body">
+      <header>
+        <h2 id="log-title" data-i18n="log.title">航海日志</h2>
+        <form method="dialog"><button aria-label="关闭航海日志" data-i18n="log.close" data-i18n-aria="log.closeAria" type="submit">关闭</button></form>
+      </header>
+      <div class="file-actions">
+        <button type="button" data-file="save-local" data-i18n="log.saveLocal">保存本机</button>
+        <button type="button" data-file="load-local" data-i18n="log.loadLocal">读取本机</button>
+        <button type="button" data-file="export-save" data-i18n="log.exportSave">导出存档</button>
+        <button type="button" data-file="import-save" data-i18n="log.importSave">导入存档</button>
+        <button type="button" data-file="export-replay" data-i18n="log.exportReplay">导出回放</button>
+        <button type="button" data-file="import-replay" data-i18n="log.verifyReplay">验证回放</button>
+      </div>
+      <input id="file-picker" type="file" accept=".json,application/json" hidden />
+      <p id="file-status" class="file-status" role="status"></p>
+      <form id="seed-form" class="seed-form">
+        <label for="seed" data-i18n="log.seedLabel">海图种子</label>
+        <div><input id="seed" name="seed" required maxlength="96" autocomplete="off" />
+          <button class="action" type="submit" data-i18n="log.newChart">生成新海图</button></div>
+        <p data-i18n="log.seedNote">新海图从首个契约开始。先保存可保留当前航程。</p>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="观察一座离线运转的港镇，追踪居民如何把亲眼所见变成口口相传的故事。">
+    <meta name="theme-color" content="#161411">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23201d19'/%3E%3Cpath d='M16 4 27 16 16 28 5 16Z' fill='none' stroke='%23efa857' stroke-width='2'/%3E%3C/svg%3E">
+    <title>灯港镇 · 城镇观察台</title>
+    <script type="module" crossorigin src="./assets/index-XcVBSj5y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bb-Da1Kz.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="frame topbar-inner">
+        <a class="brand" href="#workbench" data-i18n-aria="brand.aria" aria-label="灯港镇观察台"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand.name">灯港镇</span></a>
+        <nav class="view-tabs mode-tabs" data-i18n-aria="nav.workspace" aria-label="工作区">
+          <button type="button" data-mode="town" aria-controls="mode-town" aria-pressed="true" data-i18n="mode.town">城镇观察台</button>
+          <button type="button" data-mode="detective" aria-controls="mode-detective" aria-pressed="false" data-i18n="mode.detective">灯港疑案</button>
+          <button type="button" data-mode="lab" aria-controls="mode-lab" aria-pressed="false" data-i18n="mode.lab">时间线实验室</button>
+        </nav>
+        <div class="topbar-actions">
+          <span id="header-status" class="header-status">已暂停</span>
+          <button type="button" class="lang-toggle" data-lang-toggle data-lang-current="zh" aria-label="切换为英文界面">
+            <span class="lang-opt is-active" data-lang-opt="zh">中文</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="workbench" class="frame">
+      <div id="mode-town">
+      <section class="opening" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title" data-i18n="town.title">城镇观察台</h1>
+          <p data-i18n="town.subtitle">从灯港镇的街巷出发，追踪一桩消息如何在居民口中流转、发酵与变形。</p>
+        </div>
+        <dl class="overview">
+          <div><dt data-i18n="town.localTime">当地时间</dt><dd id="clock-label">第 1 天 / 06:00</dd></div>
+          <div><dt data-i18n="town.conditions">镇况</dt><dd id="weather-label">晴朗</dd></div>
+          <div class="tension-overview"><dt data-i18n="town.tension">全镇紧张度</dt><dd><span id="tension-label">0%</span><canvas id="tension" width="140" height="44" aria-hidden="true"></canvas></dd></div>
+        </dl>
+      </section>
+
+      <section class="transport" data-i18n-aria="controls.aria" aria-label="模拟与时间轴控制">
+        <div class="control-row">
+          <button id="play" type="button" class="primary"><span class="play-icon" aria-hidden="true"></span><span id="play-label">运行</span></button>
+          <button id="step" type="button" data-i18n="controls.step">单步</button>
+          <label class="control-select" for="speed"><span data-i18n="controls.speed">倍速</span>
+            <select id="speed" name="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select>
+          </label>
+          <label class="switch" for="director"><input id="director" type="checkbox" checked><span data-i18n="controls.director">叙事导演</span></label>
+          <form id="seed-form" class="seed-form">
+            <label for="seed" data-i18n="controls.seed">种子</label>
+            <input id="seed" name="seed" type="text" autocomplete="off" spellcheck="false" value="lanternfall" maxlength="64" required>
+            <button type="submit" data-i18n="controls.load">载入</button>
+          </form>
+        </div>
+        <div class="timeline-row">
+          <label for="timeline" data-i18n="controls.timeline">时间轴</label>
+          <input id="timeline" name="timeline" type="range" min="0" max="0" value="0">
+          <output id="timeline-value" for="timeline">0 / 0</output>
+          <button id="go-live" type="button" disabled data-i18n="controls.latest">回到最新</button>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel atlas" aria-labelledby="atlas-title">
+          <div class="panel-head atlas-head">
+            <h2 id="atlas-title" data-i18n="atlas.title">港镇图谱</h2>
+            <div class="view-tabs" data-i18n-aria="atlas.viewsAria" aria-label="图谱视图">
+              <button type="button" data-view="map" aria-pressed="true" aria-controls="view-map" data-i18n="atlas.map">城镇地图</button>
+              <button type="button" data-view="social" aria-pressed="false" aria-controls="view-social" data-i18n="atlas.social">关系网络</button>
+              <button type="button" data-view="rumors" aria-pressed="false" aria-controls="view-rumors" data-i18n="atlas.rumors">传闻扩散</button>
+            </div>
+          </div>
+          <div id="view-map">
+            <div class="map-frame">
+              <canvas id="town-map" width="760" height="450" data-i18n-aria="atlas.mapAria" aria-label="包含八处地点的灯港镇地图。点击地图上的居民或在心智检视器中选择居民。">
+                城镇地图展示了港口码头、灯笼广场、钟表工坊、铜壶酒馆、大档案馆、香料市场、山顶天文台与旧灯塔。
+              </canvas>
+              <noscript><p class="empty map-placeholder">请启用 JavaScript 以运行灯港镇并追踪居民动向。</p></noscript>
+            </div>
+            <div class="map-key">
+              <span class="key-label" data-i18n="atlas.factions">阵营</span>
+              <span class="key-item"><i class="faction-harbor"></i><span data-i18n-faction="Harbor">海港</span></span>
+              <span class="key-item"><i class="faction-guild"></i><span data-i18n-faction="Guild">行会</span></span>
+              <span class="key-item"><i class="faction-watch"></i><span data-i18n-faction="Watch">镇卫</span></span>
+              <span class="key-item"><i class="faction-freefolk"></i><span data-i18n-faction="Freefolk">自由民</span></span>
+              <label class="place-picker" for="map-place"><span class="sr-only" data-i18n="atlas.inspectPlace">查看地点</span><select id="map-place" name="map-place"></select></label>
+            </div>
+            <p id="map-note" class="map-note"></p>
+          </div>
+          <div id="view-social" hidden>
+            <div class="graph-controls">
+              <label for="social-threshold" data-i18n="social.threshold">最小 |信任度|</label>
+              <input id="social-threshold" name="social-threshold" type="range" min="0" max="1" step=".05" value=".20">
+              <output id="threshold-value" for="social-threshold">0.20</output>
+              <label class="switch" for="social-focus"><input id="social-focus" type="checkbox" checked><span data-i18n="social.focus">仅看当前居民</span></label>
+            </div>
+            <div class="map-frame social-frame"><canvas id="social-graph" width="760" height="450" data-i18n-aria="social.aria" aria-label="有向社交关系图。箭头由持有看法的居民指向其评价的对象。"></canvas></div>
+            <div class="map-key"><span class="key-item"><i class="edge-trust"></i><span data-i18n="social.trust">信任</span></span><span class="key-item"><i class="edge-rival"></i><span data-i18n="social.rivalry">敌意</span></span><span id="edge-count" class="edge-count"></span></div>
+          </div>
+          <div id="view-rumors" hidden>
+            <div class="graph-controls rumor-controls">
+              <label for="rumor-fact" data-i18n="rumors.thread">传闻线索</label><select id="rumor-fact" name="rumor-fact"></select>
+            </div>
+            <div id="rumor-content" class="rumor-content"></div>
+          </div>
+        </section>
+
+        <aside class="panel mind" aria-labelledby="mind-title">
+          <div class="panel-head">
+            <h2 id="mind-title" data-i18n="mind.title">心智检视器</h2>
+            <label class="sr-only" for="resident-select" data-i18n="mind.resident">居民</label>
+            <select id="resident-select" name="resident" data-i18n-aria="mind.resident" aria-label="居民"></select>
+          </div>
+          <div id="resident-identity" class="identity"></div>
+          <div class="view-tabs mind-tabs" data-i18n-aria="mind.tabsAria" aria-label="居民详情">
+            <button type="button" data-mind="mind" aria-pressed="true" aria-controls="mind-content" data-i18n="mind.tabMind">心智</button>
+            <button type="button" data-mind="memory" aria-pressed="false" aria-controls="mind-content" data-i18n="mind.tabMemory">记忆</button>
+            <button type="button" data-mind="beliefs" aria-pressed="false" aria-controls="mind-content" data-i18n="mind.tabBeliefs">信念</button>
+          </div>
+          <div id="mind-content" class="mind-content" data-i18n-aria="mind.tabsAria" aria-label="居民详情"></div>
+        </aside>
+      </div>
+
+      <section class="catalysts" aria-labelledby="catalyst-title">
+        <div><h2 id="catalyst-title" data-i18n="catalyst.title">干预事态走向</h2><p id="catalyst-feedback" role="status">在最新时刻向港镇注入一桩催化事件。</p></div>
+        <div class="catalyst-buttons">
+          <button type="button" data-catalyst="Leak a Secret" data-i18n="catalyst.leakSecret">泄露秘密</button>
+          <button type="button" data-catalyst="Start Harbor Storm" data-i18n="catalyst.harborStorm">引发港口风暴</button>
+          <button type="button" data-catalyst="Trigger Missing Ledger" data-i18n="catalyst.missingLedger">触发失踪账簿</button>
+          <button type="button" data-catalyst="Host Lantern Festival" data-i18n="catalyst.lanternFestival">举办灯笼节</button>
+        </div>
+      </section>
+
+      <div id="chronicle" class="record-grid">
+        <section class="panel" aria-labelledby="chronicle-title">
+          <div class="panel-head"><h2 id="chronicle-title" data-i18n="chronicle.title">港镇编年史</h2><span id="beat-count" class="quiet"></span></div>
+          <div id="chronicle-list" class="chronicle-list"></div>
+        </section>
+        <section class="panel" aria-labelledby="causal-title">
+          <div class="panel-head"><h2 id="causal-title" data-i18n="causality.title">因果追溯器</h2><button id="clear-trace" type="button" disabled data-i18n="causality.clear">清除追溯</button></div>
+          <div id="causal-chain" class="causal-chain"></div>
+        </section>
+      </div>
+      <section class="record-tools" data-i18n-aria="tools.aria" aria-label="导出与规划器">
+        <div class="panel paper-section"><h2 data-i18n="export.title">导出当前记录</h2><p class="detail" data-i18n="export.detail">从建镇到时间轴所选时刻。</p>
+          <div class="interview-tools"><button type="button" id="export-md" data-i18n="export.md">编年史 Markdown</button>
+          <button type="button" id="export-jsonl" data-i18n="export.jsonl">事件流 JSONL</button></div></div>
+        <details class="panel paper-section" id="planner-panel"><summary data-i18n="planner.summary">可选在线规划器</summary>
+          <p class="detail" data-i18n="planner.detail">启用后，所填服务会收到当前居民的行动选项、台词和相关记忆。密钥仅保存在本页内存中。</p>
+          <form id="planner-form"><fieldset id="planner-fields"><label><span data-i18n="planner.endpoint">兼容端点</span><input id="planner-endpoint" type="url" required placeholder="https://…/v1"></label>
+          <label><span data-i18n="planner.model">模型</span><input id="planner-model" type="text" required autocomplete="off"></label>
+          <label><span data-i18n="planner.apiKey">API 密钥</span><input id="planner-key" type="password" required autocomplete="off"></label>
+          <div class="interview-tools"><button type="submit" data-i18n="planner.enable">启用在线选择</button><button id="planner-off" type="button" disabled data-i18n="planner.disable">切回离线</button></div></fieldset></form>
+          <p class="quiet" role="status" id="planner-status">离线规划</p></details>
+      </section>
+      </div>
+      <section id="mode-detective" hidden></section>
+      <section id="mode-lab" hidden></section>
+    </main>
+    <footer class="frame footer"><span data-i18n="footer.brand">灯港镇</span><span data-i18n="footer.tagline">确定性港镇社会模拟</span></footer>
+  </body>
+</html>

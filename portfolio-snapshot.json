@@ -1,0 +1,1347 @@
+{
+  "version": 1,
+  "scannedAt": "2026-12-02T10:37:35.930Z",
+  "projects": [
+    {
+      "slug": "pixel-forge-studio",
+      "name": "Pixel Forge Studio",
+      "localizedName": {
+        "zh": "像素工坊 · Pixel Forge Studio",
+        "en": "Pixel Forge Studio"
+      },
+      "category": "creator",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "从像素图块到可导入引擎的地形套件。",
+        "en": "Pixel terrain, isometric tiles and native engine exports."
+      },
+      "highlights": [
+        "47 瓦片 Blob、2:1 等距地形、双约定法线与 CLI；默认简体中文 + 实时双语切换",
+        "Godot 4.5.1、Tiled 1.11.2、Unity 6000.3.29f1 原生读回；4 个发布 ZIP"
+      ],
+      "highlightsEn": [
+        "47-tile Blob, 2:1 isometric terrain, dual-convention normals & CLI; zh-CN default + live ZH/EN switch",
+        "Native readback verified in Godot 4.5.1, Tiled 1.11.2 & Unity 6000.3.29f1; 4 release ZIPs"
+      ],
+      "evidence": {
+        "tests": 94,
+        "source": "docs/WAVE2.md · wave3-i18n",
+        "sourceEn": "docs/WAVE2.md · wave3-i18n",
+        "commit": "5d6da3d10646839446451d4a6156dcc39cae5ab5"
+      },
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "docs/WAVE2.md",
+        "README.md",
+        "docs/WAVE1.md"
+      ],
+      "artifacts": [
+        "release/pixel-forge-1.1.0-web.zip",
+        "release/pixel-forge-1.1.0-offline.zip",
+        "release/pixel-forge-1.1.0-cli.zip",
+        "release/pixel-forge-forest-sample.zip"
+      ],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "itch.io / Gumroad",
+        "model": "一次性 / 套装",
+        "price": "$29 单品",
+        "payment": "itch.io / Gumroad",
+        "setup": "2–4 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 5,
+        "window": "第 3–4 天",
+        "commercial": true,
+        "en": {
+          "channel": "itch.io / Gumroad",
+          "model": "One-time / Bundle",
+          "price": "$29 single",
+          "payment": "itch.io / Gumroad",
+          "setup": "2–4 hrs",
+          "hosting": "$0 / static",
+          "window": "Days 3–4"
+        },
+        "checklist": [
+          {
+            "id": "photos",
+            "label": "录制等距地形与引擎导入演示",
+            "labelEn": "Record isometric terrain and engine import demo"
+          },
+          {
+            "id": "check-zips",
+            "label": "复核四个发布包与样件说明",
+            "labelEn": "Verify all four release ZIPs and sample notes"
+          },
+          {
+            "id": "store",
+            "label": "建立店铺并测试购买及下载",
+            "labelEn": "Set up storefront and test checkout & download"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "synth-sfx-forge",
+      "name": "Synth SFX Forge",
+      "localizedName": {
+        "zh": "音效工坊 · Synth SFX Forge",
+        "en": "Synth SFX Forge"
+      },
+      "category": "creator",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "批量生成游戏音效与可切换分层配乐。",
+        "en": "Procedural SFX, variation batches and adaptive loops."
+      },
+      "highlights": [
+        "24 个工厂预设 PCM 逐字节一致；npm audit 0 漏洞；默认简体中文 + 实时双语切换",
+        "Soundbank 的 WAV、音色变体及循环通过 Godot 4.5.1 与 Unity 6000.3.29f1 原生导入验收"
+      ],
+      "highlightsEn": [
+        "24 factory presets with bit-identical PCM; 0 npm vulnerabilities; zh-CN default + live ZH/EN switch",
+        "Soundbank WAVs, variations & adaptive loops verified in Godot 4.5.1 and Unity 6000.3.29f1"
+      ],
+      "evidence": {
+        "tests": 136,
+        "source": "docs/WAVE2_AUDIT.md · wave3-i18n",
+        "sourceEn": "docs/WAVE2_AUDIT.md · wave3-i18n",
+        "commit": "ce44a7bdc510968efb118ed643ece86a199ca15c"
+      },
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "docs/WAVE2_AUDIT.md",
+        "README.md"
+      ],
+      "artifacts": [
+        ".output/Synth-Forge-Standalone.zip",
+        ".output/Synth-Forge-Web.zip",
+        ".output/footstep_stone.zip",
+        ".output/Synth-Forge.html"
+      ],
+      "releaseDirectories": [
+        "release",
+        "artifacts"
+      ],
+      "launch": {
+        "channel": "itch.io / Gumroad",
+        "model": "一次性 / 套装",
+        "price": "$19 首发 / $29 常规",
+        "payment": "itch.io / Gumroad",
+        "setup": "2–4 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 6,
+        "window": "第 3–4 天",
+        "commercial": true,
+        "en": {
+          "channel": "itch.io / Gumroad",
+          "model": "One-time / Bundle",
+          "price": "$19 launch / $29 regular",
+          "payment": "itch.io / Gumroad",
+          "setup": "2–4 hrs",
+          "hosting": "$0 / static",
+          "window": "Days 3–4"
+        },
+        "checklist": [
+          {
+            "id": "samples",
+            "label": "导出可试听的音效及循环样包",
+            "labelEn": "Export previewable SFX and adaptive loop sample packs"
+          },
+          {
+            "id": "import",
+            "label": "验证 Godot 和 Unity 导入",
+            "labelEn": "Verify Godot and Unity asset import"
+          },
+          {
+            "id": "license",
+            "label": "确定资源使用许可与 ZIP 内容",
+            "labelEn": "Finalize asset license terms and ZIP contents"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "shader-forge-lab",
+      "name": "Shader Forge Lab",
+      "localizedName": {
+        "zh": "着色器工坊 · Shader Forge Lab",
+        "en": "Shader Forge Lab"
+      },
+      "category": "creator",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "拖拽节点，预览并导出实时着色器。",
+        "en": "Visual shader nodes with WebGL2, Godot and Unity targets."
+      },
+      "highlights": [
+        "Chrome WebGL2 16/16；Windows D3DCompile 32 个阶段；默认简体中文 + 实时双语切换",
+        "Godot 4.5.1 离屏渲染 16/16；Unity 6000.3.29f1 / URP 17.3.0 原生编译 32 个阶段"
+      ],
+      "highlightsEn": [
+        "Chrome WebGL2 16/16; Windows D3DCompile 32 stages; zh-CN default + live ZH/EN switch",
+        "Godot 4.5.1 offscreen render 16/16; Unity 6000.3.29f1 / URP 17.3.0 native compile 32 stages"
+      ],
+      "evidence": {
+        "tests": 126,
+        "source": "WAVE2_AUDIT.md · wave3-i18n",
+        "sourceEn": "WAVE2_AUDIT.md · wave3-i18n",
+        "commit": "475c9f69fc92a1f5e9b3e1c1b95f1d032e9e6525"
+      },
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "WAVE2_AUDIT.md",
+        "README.md"
+      ],
+      "artifacts": [],
+      "releaseDirectories": [
+        "release",
+        "artifacts"
+      ],
+      "launch": {
+        "channel": "itch.io / Gumroad",
+        "model": "一次性 / 套装",
+        "price": "$29 单品",
+        "payment": "itch.io / Gumroad",
+        "setup": "3–5 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 7,
+        "window": "第 3–4 天",
+        "commercial": true,
+        "en": {
+          "channel": "itch.io / Gumroad",
+          "model": "One-time / Bundle",
+          "price": "$29 single",
+          "payment": "itch.io / Gumroad",
+          "setup": "3–5 hrs",
+          "hosting": "$0 / static",
+          "window": "Days 3–4"
+        },
+        "checklist": [
+          {
+            "id": "compile",
+            "label": "实测 Godot 和 Unity 样例编译",
+            "labelEn": "Test sample shader compilation in Godot and Unity"
+          },
+          {
+            "id": "presets",
+            "label": "打包可编辑的着色器预设",
+            "labelEn": "Package editable starter shader presets"
+          },
+          {
+            "id": "bundle",
+            "label": "确认三件套 SKU 与交付页",
+            "labelEn": "Confirm Trinity SKU and delivery page"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "shotcraft-pro",
+      "name": "ShotCraft Pro",
+      "localizedName": {
+        "zh": "截影工作室 · ShotCraft Pro",
+        "en": "ShotCraft Pro"
+      },
+      "category": "software",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "把截图、隐私遮盖和产品导览做成可交付素材。",
+        "en": "Private screenshot studio and interactive product tours."
+      },
+      "highlights": [
+        "GIF89a / WebM 光标缩放、交互式导览与 Chrome MV3 标签页捕获；支持中英实时切换",
+        "15 项 Chrome E2E、121 组 XSS 输入无执行；Ed25519 离线许可"
+      ],
+      "highlightsEn": [
+        "GIF89a / WebM cursor zoom, interactive tours & Chrome MV3 tab capture; live ZH/EN switch",
+        "15 Chrome E2E checks, 121 XSS payloads blocked; offline Ed25519 licensing"
+      ],
+      "evidence": {
+        "tests": 81,
+        "source": "WAVE2.md · wave3-i18n",
+        "sourceEn": "WAVE2.md · wave3-i18n",
+        "commit": "c0a8f29d3f360b4e23b256fbbd86aeb433885533"
+      },
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "WAVE2.md",
+        "README.md",
+        "WAVE1.md"
+      ],
+      "artifacts": [
+        ".cache/shotcraft-pro-extension.zip",
+        "extension/manifest.json"
+      ],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "Cloudflare Pages",
+        "model": "免费增值 / 本地许可",
+        "price": "$19 一次性",
+        "payment": "Lemon Squeezy",
+        "setup": "4–6 小时",
+        "hosting": "$0 静态托管（免费额度内）",
+        "sequence": 1,
+        "window": "第 1 天",
+        "commercial": true,
+        "en": {
+          "channel": "Cloudflare Pages",
+          "model": "Freemium / Local License",
+          "price": "$19 one-time",
+          "payment": "Lemon Squeezy",
+          "setup": "4–6 hrs",
+          "hosting": "$0 static (free tier)",
+          "window": "Day 1"
+        },
+        "checklist": [
+          {
+            "id": "checkout",
+            "label": "配置结账和生产签发公钥",
+            "labelEn": "Configure checkout and production signing public key"
+          },
+          {
+            "id": "tour",
+            "label": "上线不含个人资料的示例导览",
+            "labelEn": "Publish redacted sample interactive tour"
+          },
+          {
+            "id": "extension",
+            "label": "准备 MV3 商店素材与隐私声明",
+            "labelEn": "Prepare MV3 store assets and privacy policy"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "prompt-eval-pro",
+      "name": "Prompt Eval Pro",
+      "localizedName": {
+        "zh": "提示词评估 · Prompt Eval Pro",
+        "en": "Prompt Eval Pro"
+      },
+      "category": "software",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "审计提示词的质量、成本与回归风险。",
+        "en": "Local prompt regression, trace replay and cost validation."
+      },
+      "highlights": [
+        "冻结候选保持 100% 准确率，推理成本 Dev −33.33%、Holdout −32.35%；支持中英双语",
+        "OTLP / JSONL PII 脱敏、离线 npm tarball、actionlint 验证的 CI 模板"
+      ],
+      "highlightsEn": [
+        "Frozen candidate holds 100% accuracy with Dev −33.33% & Holdout −32.35% cost; live ZH/EN UI",
+        "OTLP / JSONL PII redaction, offline npm tarball & actionlint-verified CI templates"
+      ],
+      "evidence": {
+        "tests": 167,
+        "source": ".local/wave2-audit.md · wave3-i18n",
+        "sourceEn": ".local/wave2-audit.md · wave3-i18n",
+        "commit": "be68a588336e3976ba492153f510ca7c7908da5d"
+      },
+      "documents": [
+        "README.md",
+        ".local/wave2-audit.md"
+      ],
+      "artifacts": [
+        ".local/npm-dist/prompt-eval-pro-0.2.0.tgz"
+      ],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "npm / GitHub Sponsors",
+        "model": "MIT 核心 / 付费模板与支持",
+        "price": "核心免费；模板 $29",
+        "payment": "GitHub Sponsors / Pro",
+        "setup": "3–5 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 8,
+        "window": "第 4–5 天",
+        "commercial": true,
+        "en": {
+          "channel": "npm / GitHub Sponsors",
+          "model": "MIT Core / Paid Templates & Support",
+          "price": "Core free; templates $29",
+          "payment": "GitHub Sponsors / Pro",
+          "setup": "3–5 hrs",
+          "hosting": "$0 / static",
+          "window": "Days 4–5"
+        },
+        "checklist": [
+          {
+            "id": "package",
+            "label": "复核 tarball 和公开包名",
+            "labelEn": "Verify npm tarball and public package name"
+          },
+          {
+            "id": "ci",
+            "label": "发布 CI 模板与脱敏示例",
+            "labelEn": "Publish CI templates and redaction examples"
+          },
+          {
+            "id": "publish",
+            "label": "核对 npm 发布权限和升级说明",
+            "labelEn": "Verify npm publish permissions and upgrade notes"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quant-backtest-desk",
+      "name": "Quant Backtest Desk",
+      "localizedName": {
+        "zh": "量化回测台 · Quant Backtest Desk",
+        "en": "Quant Backtest Desk"
+      },
+      "category": "software",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "把因果回测、稳健性检验和纸盘放进同一工作台。",
+        "en": "Causal quantitative backtests, robustness tests and paper trading."
+      },
+      "highlights": [
+        "1,792 + 21 项无前视核对；CPCV PBO 16.67%、DSR 与 HRP +4.58%；支持中英双语",
+        "实时纸盘；277 根输入在四种执行方式下账本逐字段一致"
+      ],
+      "highlightsEn": [
+        "1,792 + 21 no-lookahead checks; CPCV PBO 16.67%, DSR & HRP +4.58%; live ZH/EN UI",
+        "Live paper trading; 277 bars match field-for-field across four execution modes"
+      ],
+      "evidence": {
+        "tests": 77,
+        "source": "WAVE2.md · wave3-i18n",
+        "sourceEn": "WAVE2.md · wave3-i18n",
+        "commit": "01db2407efbe4bb641c31fe111e8d3a408fcb675"
+      },
+      "documents": [
+        "WAVE2.md",
+        "README.md",
+        "WAVE1.md"
+      ],
+      "artifacts": [],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "Vercel / Cloudflare Micro-SaaS",
+        "model": "个人研究 Alpha / Pro 候补",
+        "price": "$29 一次性（拟）",
+        "payment": "Stripe",
+        "setup": "4–6 小时",
+        "hosting": "商业静态托管",
+        "sequence": 11,
+        "window": "第 7 天",
+        "commercial": true,
+        "en": {
+          "channel": "Vercel / Cloudflare Micro-SaaS",
+          "model": "Personal Research Alpha / Pro Waitlist",
+          "price": "$29 one-time (planned)",
+          "payment": "Stripe",
+          "setup": "4–6 hrs",
+          "hosting": "Commercial static hosting",
+          "window": "Day 7"
+        },
+        "checklist": [
+          {
+            "id": "sample",
+            "label": "整理可复现的样本数据和报表",
+            "labelEn": "Prepare reproducible sample datasets and reports"
+          },
+          {
+            "id": "limits",
+            "label": "公开统计假设与纸盘使用范围",
+            "labelEn": "Document statistical assumptions and paper-trading scope"
+          },
+          {
+            "id": "beta",
+            "label": "邀请首批用户核对导入与报表",
+            "labelEn": "Invite alpha researchers to test import & reports"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "slideforge-studio",
+      "name": "Slideforge Studio",
+      "localizedName": {
+        "zh": "演示工坊 · Slideforge Studio",
+        "en": "Slideforge Studio"
+      },
+      "category": "software",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "从 Markdown 一次生成演示稿和三种社交轮播。",
+        "en": "Offline Markdown decks and social carousels."
+      },
+      "highlights": [
+        "41 组边界样例、100 页中英混排演示与 6 页 PDF 通过验收；默认简体中文 + 双语切换",
+        "独立 HTML、三平台 PNG 轮播 ZIP；Ed25519 离线许可"
+      ],
+      "highlightsEn": [
+        "41 edge-case fixtures, 100-slide CJK/EN deck & 6-page PDF verified; zh-CN default + ZH/EN switch",
+        "Standalone HTML, 3-platform PNG carousel ZIPs & offline Ed25519 licensing"
+      ],
+      "evidence": {
+        "tests": 120,
+        "source": ".local/qa/wave2-audit.md · wave3-i18n",
+        "sourceEn": ".local/qa/wave2-audit.md · wave3-i18n",
+        "commit": "c71ce7d52c1160064d2f6940826c122849bcaa77"
+      },
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        ".local/qa/wave2-audit.md",
+        ".local/qa/WAVE1_REPORT.md",
+        "README.md"
+      ],
+      "artifacts": [
+        ".local/qa/offline.html",
+        ".local/qa/deck.pdf",
+        ".local/qa/hundred-slides.html",
+        ".local/qa/red.zip",
+        ".local/qa/linkedin.zip",
+        ".local/qa/x.zip"
+      ],
+      "releaseDirectories": [],
+      "launch": {
+        "channel": "Cloudflare Pages",
+        "model": "免费增值 / Ed25519 离线许可",
+        "payment": "Lemon Squeezy",
+        "setup": "4–6 小时",
+        "hosting": "$0 静态托管（免费额度内）",
+        "commercial": true,
+        "price": "$29 终身 / $9 月付",
+        "sequence": 3,
+        "window": "第 2 天",
+        "en": {
+          "channel": "Cloudflare Pages",
+          "model": "Freemium / Offline Ed25519 License",
+          "price": "$29 lifetime / $9/mo",
+          "payment": "Lemon Squeezy",
+          "setup": "4–6 hrs",
+          "hosting": "$0 static (free tier)",
+          "window": "Day 2"
+        },
+        "checklist": [
+          {
+            "id": "demo",
+            "label": "发布演示稿、打印 PDF 和三平台轮播样例",
+            "labelEn": "Publish sample deck, print PDF and 3-platform carousels"
+          },
+          {
+            "id": "checkout",
+            "label": "配置 Lemon Squeezy 结账和生产签发公钥",
+            "labelEn": "Configure Lemon Squeezy checkout and signing public key"
+          },
+          {
+            "id": "order",
+            "label": "验证试购、离线激活及无署名导出",
+            "labelEn": "Verify test order, offline activation and clean export"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "billcraft-local",
+      "name": "Billcraft Local",
+      "localizedName": {
+        "zh": "本地账单 · Billcraft Local",
+        "en": "Billcraft Local"
+      },
+      "category": "software",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "在本机生成发票、报价单、工作说明书与税务台账。",
+        "en": "Local invoices, quotes, statements of work and tax ledgers."
+      },
+      "highlights": [
+        "整数最小币种单位计算；发票 / 报价 / 工作说明书三合一；默认简体中文 + 双语切换",
+        "修复 9 项财务、PDF 中文、CSV 公式、HTML 注入及 Ed25519 边界问题"
+      ],
+      "highlightsEn": [
+        "Integer minor-unit math; Invoice / Quote / SOW all-in-one; zh-CN default + live ZH/EN switch",
+        "Fixed 9 finance, CJK PDF, CSV formula, HTML injection & Ed25519 edge cases"
+      ],
+      "evidence": {
+        "tests": 136,
+        "source": "Wave 2 安全审计 + Wave 3 i18n · 136/136 Vitest 通过",
+        "sourceEn": "Wave 2 security audit + Wave 3 i18n · 136/136 Vitest passing",
+        "commit": "ab8bffdbf934b2333763992371ce2fd408fbe918"
+      },
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "README.md"
+      ],
+      "artifacts": [
+        "artifacts/001-INV-2026-0001.pdf",
+        "artifacts/002-QUO-2026-0001.pdf",
+        "artifacts/003-SOW-2026-0001.pdf",
+        "artifacts/tax-ledger.csv"
+      ],
+      "releaseDirectories": [
+        "artifacts"
+      ],
+      "launch": {
+        "channel": "Cloudflare Pages",
+        "model": "免费增值 / Ed25519 离线许可",
+        "payment": "Lemon Squeezy",
+        "setup": "4–6 小时",
+        "hosting": "$0 静态托管（免费额度内）",
+        "commercial": true,
+        "price": "$29 终身 / $9 月付",
+        "sequence": 2,
+        "window": "第 1–2 天",
+        "en": {
+          "channel": "Cloudflare Pages",
+          "model": "Freemium / Offline Ed25519 License",
+          "price": "$29 lifetime / $9/mo",
+          "payment": "Lemon Squeezy",
+          "setup": "4–6 hrs",
+          "hosting": "$0 static (free tier)",
+          "window": "Days 1–2"
+        },
+        "checklist": [
+          {
+            "id": "sample",
+            "label": "发布脱敏的发票、报价单与工作说明书样件",
+            "labelEn": "Publish redacted invoice, quote and SOW samples"
+          },
+          {
+            "id": "checkout",
+            "label": "配置终身与订阅商品及生产签发公钥",
+            "labelEn": "Configure lifetime/subscription SKUs and signing key"
+          },
+          {
+            "id": "license",
+            "label": "测试支付、签发、续期与退款流程",
+            "labelEn": "Test payment, issuance, renewal and refund flows"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "clockwork-isles",
+      "name": "Clockwork Isles",
+      "localizedName": {
+        "zh": "发条群岛 · Clockwork Isles",
+        "en": "Clockwork Isles"
+      },
+      "category": "labs",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "在发条群岛经营航线、争夺资源并挑战五关战役。",
+        "en": "An isometric clockwork strategy game with a five-mission campaign."
+      },
+      "highlights": [
+        "Iron Anchor AI 对手、工业图纸与五关 Gold 验收战役；默认简体中文 + 实时双语切换",
+        "25,000 个模拟 tick 用时 151 ms；Wave 3 双语版 itch.io ZIP"
+      ],
+      "highlightsEn": [
+        "Iron Anchor AI opponent, industrial blueprints & 5-mission Gold campaign; live ZH/EN switch",
+        "25,000 simulation ticks in 151 ms; updated bilingual itch.io HTML5 ZIP"
+      ],
+      "evidence": {
+        "tests": 99,
+        "source": "docs/wave2-audit.md · wave3-i18n",
+        "sourceEn": "docs/wave2-audit.md · wave3-i18n",
+        "commit": "cebdb5c3d1008d25497c6122e24077fe4ead2fc7"
+      },
+      "documents": [
+        "docs/wave2-audit.md",
+        "README.md"
+      ],
+      "artifacts": [
+        "release/clockwork-isles-wave2.zip"
+      ],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "itch.io",
+        "model": "浏览器试玩 / 随心价",
+        "price": "免费试玩；建议 $5",
+        "payment": "itch.io",
+        "setup": "1–2 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 9,
+        "window": "第 5–6 天",
+        "commercial": false,
+        "en": {
+          "channel": "itch.io",
+          "model": "Browser Play / Pay What You Want",
+          "price": "Free play; $5 suggested",
+          "payment": "itch.io",
+          "setup": "1–2 hrs",
+          "hosting": "$0 / static",
+          "window": "Days 5–6"
+        },
+        "checklist": [
+          {
+            "id": "upload",
+            "label": "在未公开 itch.io 页面验证 ZIP",
+            "labelEn": "Verify HTML5 ZIP on unlisted itch.io page"
+          },
+          {
+            "id": "tutorial",
+            "label": "录制首关上手和图纸演示",
+            "labelEn": "Record Mission 1 onboarding and blueprint clip"
+          },
+          {
+            "id": "publish",
+            "label": "检查触屏、键盘与宽高设置",
+            "labelEn": "Check touch, keyboard and viewport settings"
+          }
+        ]
+      },
+      "showcase": "game"
+    },
+    {
+      "slug": "npc-social-sim",
+      "name": "灯港疑案 / NPC Social Sim",
+      "localizedName": {
+        "zh": "灯港疑案 · NPC Social Sim",
+        "en": "Lanternfall · NPC Social Sim"
+      },
+      "category": "labs",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "查阅线索、走访居民，破解自治小镇中的盗窃案。",
+        "en": "A procedural detective game set in an autonomous town."
+      },
+      "highlights": [
+        "12/12 个固定盲测种子首轮解案取得 S 级；支持反事实差分与中英实时切换",
+        "4,000 tick 稳定性验收，事件有界于 15 万；支持离线双语破案"
+      ],
+      "highlightsEn": [
+        "12/12 fixed blind-test seeds solved at Grade S on first pass; counterfactual diff & live ZH/EN",
+        "4,000-tick stability verified with events bounded at 150k; offline bilingual detective play"
+      ],
+      "evidence": {
+        "tests": 72,
+        "source": "docs/wave2-audit.md · wave3-i18n",
+        "sourceEn": "docs/wave2-audit.md · wave3-i18n",
+        "commit": "a2921910235061b7564b7f18d3c0d8a4d8b16cb5"
+      },
+      "documents": [
+        "docs/wave2-audit.md",
+        "README.md"
+      ],
+      "artifacts": [
+        "artifacts/Lanternfall-itch.zip"
+      ],
+      "releaseDirectories": [
+        "artifacts"
+      ],
+      "launch": {
+        "channel": "itch.io",
+        "model": "离线试玩 / 随心价",
+        "price": "免费试玩；建议 $5",
+        "payment": "itch.io",
+        "setup": "1–2 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 10,
+        "window": "第 5–6 天",
+        "commercial": false,
+        "en": {
+          "channel": "itch.io",
+          "model": "Offline Play / Pay What You Want",
+          "price": "Free play; $5 suggested",
+          "payment": "itch.io",
+          "setup": "1–2 hrs",
+          "hosting": "$0 / static",
+          "window": "Days 5–6"
+        },
+        "checklist": [
+          {
+            "id": "blind",
+            "label": "复跑发布包离线破案流程",
+            "labelEn": "Re-verify full offline mystery solve in release build"
+          },
+          {
+            "id": "page",
+            "label": "制作无剧透商店截图",
+            "labelEn": "Capture spoiler-free storefront screenshots"
+          },
+          {
+            "id": "offline",
+            "label": "核对默认离线行为和可选模型说明",
+            "labelEn": "Verify offline defaults and optional LLM notes"
+          }
+        ]
+      },
+      "showcase": "game"
+    },
+    {
+      "slug": "em-wave-lab",
+      "name": "EM Wave Lab",
+      "localizedName": {
+        "zh": "电磁波实验室 · EM Wave Lab",
+        "en": "EM Wave Lab"
+      },
+      "category": "labs",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "在浏览器里看见电磁波传播与无损检测成像。",
+        "en": "2D TMz electromagnetic simulation and NDT imaging workbench."
+      },
+      "highlights": [
+        "Kirchhoff / Stolt f-k 偏移误差 ≤0.29 网格；Python 24,010 个采样点完全一致",
+        "ADE Debye 1–15 GHz 色散误差 ≤0.078%；CPML −79 / −105 dB；中英实时切换"
+      ],
+      "highlightsEn": [
+        "Kirchhoff / Stolt f-k migration error ≤0.29 cells; 24,010 samples match Python reference",
+        "ADE Debye 1–15 GHz dispersion error ≤0.078%; CPML −79 / −105 dB; live ZH/EN switch"
+      ],
+      "evidence": {
+        "tests": 52,
+        "source": "docs/wave2-verification.md · wave3-i18n",
+        "sourceEn": "docs/wave2-verification.md · wave3-i18n",
+        "commit": "0ad3328f6252a73a530f9865721444c496f5ed73"
+      },
+      "documents": [
+        "docs/wave2-verification.md",
+        "README.md"
+      ],
+      "artifacts": [],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "Personal Alpha",
+        "model": "免费科研演示",
+        "price": "免费",
+        "payment": "无需支付",
+        "setup": "2–3 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 12,
+        "window": "第 6 天",
+        "commercial": false,
+        "en": {
+          "channel": "Personal Alpha",
+          "model": "Free Research Demo",
+          "price": "Free",
+          "payment": "No payment",
+          "setup": "2–3 hrs",
+          "hosting": "$0 / static",
+          "window": "Day 6"
+        },
+        "checklist": [
+          {
+            "id": "fixture",
+            "label": "选择可复算的成像预设",
+            "labelEn": "Select reproducible NDT imaging presets"
+          },
+          {
+            "id": "dataset",
+            "label": "给导出数据标注二维合成与采样参数",
+            "labelEn": "Label exported datasets with 2D synthetic & sampling params"
+          },
+          {
+            "id": "review",
+            "label": "邀请无损检测同事试用数据导出",
+            "labelEn": "Invite NDT colleagues to review exported data"
+          }
+        ]
+      },
+      "showcase": "lab"
+    },
+    {
+      "slug": "netcraft-sim",
+      "name": "NetCraft Sim",
+      "localizedName": {
+        "zh": "分布式故障台 · NetCraft Sim",
+        "en": "NetCraft Sim"
+      },
+      "category": "labs",
+      "worktree": "wave3-i18n",
+      "tagline": {
+        "zh": "用可复现的故障实验观察分布式系统如何恢复。",
+        "en": "A deterministic fault lab for distributed systems and transport."
+      },
+      "highlights": [
+        "固定场景与 72 次 Raft 联合共识重配置，760 万次安全断言和 384 次线性一致性检查",
+        "SWIM 13 万次检查 0 误报；TCP Reno / CUBIC 可视化对照；默认简体中文 + 双语切换"
+      ],
+      "highlightsEn": [
+        "72 Raft joint-consensus reconfigs, 7.6M safety assertions & 384 linearizability checks",
+        "SWIM 0 false positives across 130k checks; TCP Reno / CUBIC comparison; live ZH/EN switch"
+      ],
+      "evidence": {
+        "tests": 184,
+        "source": "docs/wave2-audit.md · wave3-i18n",
+        "sourceEn": "docs/wave2-audit.md · wave3-i18n",
+        "commit": "a1ca43f44cfda8bc61062cc0f0e5bee4e76953d7"
+      },
+      "documents": [
+        "docs/wave2-audit.md",
+        "README.md"
+      ],
+      "artifacts": [],
+      "releaseDirectories": [
+        "release"
+      ],
+      "launch": {
+        "channel": "Personal Alpha / npm 候选",
+        "model": "免费工程演示",
+        "price": "免费",
+        "payment": "无需支付",
+        "setup": "2–3 小时",
+        "hosting": "$0 / 静态",
+        "sequence": 13,
+        "window": "第 7 天",
+        "commercial": false,
+        "en": {
+          "channel": "Personal Alpha / npm candidate",
+          "model": "Free Engineering Demo",
+          "price": "Free",
+          "payment": "No payment",
+          "setup": "2–3 hrs",
+          "hosting": "$0 / static",
+          "window": "Day 7"
+        },
+        "checklist": [
+          {
+            "id": "scenario",
+            "label": "选择联合共识、SWIM、TCP 标准故障脚本",
+            "labelEn": "Select standard Raft, SWIM and TCP fault scripts"
+          },
+          {
+            "id": "report",
+            "label": "复核离线事故报告和种子复现",
+            "labelEn": "Verify offline incident reports and seed replay"
+          },
+          {
+            "id": "feedback",
+            "label": "邀请工程团队试用排障流程",
+            "labelEn": "Invite engineering teams to test debugging workflows"
+          }
+        ]
+      },
+      "showcase": "lab"
+    }
+  ],
+  "statuses": [
+    {
+      "slug": "pixel-forge-studio",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "5d6da3d10646839446451d4a6156dcc39cae5ab5",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "5d6da3d10646839446451d4a6156dcc39cae5ab5",
+        "files": 7,
+        "bytes": 237873
+      },
+      "releaseZips": [
+        {
+          "path": "release/pixel-forge-1.1.0-cli.zip",
+          "bytes": 26135
+        },
+        {
+          "path": "release/pixel-forge-1.1.0-offline.zip",
+          "bytes": 93489
+        },
+        {
+          "path": "release/pixel-forge-1.1.0-web.zip",
+          "bytes": 90180
+        },
+        {
+          "path": "release/pixel-forge-forest-sample.zip",
+          "bytes": 66522
+        }
+      ],
+      "releaseWorktree": "wave2-iso-cli-audit",
+      "artifacts": [
+        {
+          "path": "release/pixel-forge-1.1.0-web.zip",
+          "bytes": 90180
+        },
+        {
+          "path": "release/pixel-forge-1.1.0-offline.zip",
+          "bytes": 93489
+        },
+        {
+          "path": "release/pixel-forge-1.1.0-cli.zip",
+          "bytes": 26135
+        },
+        {
+          "path": "release/pixel-forge-forest-sample.zip",
+          "bytes": 66522
+        }
+      ],
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "docs/WAVE2.md",
+        "README.md",
+        "docs/WAVE1.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "synth-sfx-forge",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "ce44a7bdc510968efb118ed643ece86a199ca15c",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "ce44a7bdc510968efb118ed643ece86a199ca15c",
+        "files": 7,
+        "bytes": 192376
+      },
+      "releaseZips": [
+        {
+          "path": ".output/Synth-Forge-Standalone.zip",
+          "bytes": 192186
+        },
+        {
+          "path": ".output/Synth-Forge-Web.zip",
+          "bytes": 193164
+        }
+      ],
+      "releaseWorktree": "wave3-i18n",
+      "artifacts": [
+        {
+          "path": ".output/Synth-Forge-Standalone.zip",
+          "bytes": 192186
+        },
+        {
+          "path": ".output/Synth-Forge-Web.zip",
+          "bytes": 193164
+        },
+        {
+          "path": ".output/footstep_stone.zip",
+          "bytes": 439559
+        },
+        {
+          "path": ".output/Synth-Forge.html",
+          "bytes": 182838
+        }
+      ],
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "docs/WAVE2_AUDIT.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "shader-forge-lab",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "475c9f69fc92a1f5e9b3e1c1b95f1d032e9e6525",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "475c9f69fc92a1f5e9b3e1c1b95f1d032e9e6525",
+        "files": 19,
+        "bytes": 204837
+      },
+      "releaseZips": [],
+      "releaseWorktree": null,
+      "artifacts": [],
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "WAVE2_AUDIT.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "shotcraft-pro",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "c0a8f29d3f360b4e23b256fbbd86aeb433885533",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "c0a8f29d3f360b4e23b256fbbd86aeb433885533",
+        "files": 8,
+        "bytes": 841250
+      },
+      "releaseZips": [
+        {
+          "path": ".cache/shotcraft-pro-extension.zip",
+          "bytes": 15179
+        }
+      ],
+      "releaseWorktree": "wave2-video-deploy-audit",
+      "artifacts": [
+        {
+          "path": ".cache/shotcraft-pro-extension.zip",
+          "bytes": 15179
+        },
+        {
+          "path": "extension/manifest.json",
+          "bytes": 763
+        }
+      ],
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "WAVE2.md",
+        "README.md",
+        "WAVE1.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "prompt-eval-pro",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "be68a588336e3976ba492153f510ca7c7908da5d",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "be68a588336e3976ba492153f510ca7c7908da5d",
+        "files": 9,
+        "bytes": 621971
+      },
+      "releaseZips": [],
+      "releaseWorktree": null,
+      "artifacts": [
+        {
+          "path": ".local/npm-dist/prompt-eval-pro-0.2.0.tgz",
+          "bytes": 305008
+        }
+      ],
+      "documents": [
+        "README.md",
+        ".local/wave2-audit.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "quant-backtest-desk",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "01db2407efbe4bb641c31fe111e8d3a408fcb675",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "01db2407efbe4bb641c31fe111e8d3a408fcb675",
+        "files": 4,
+        "bytes": 220071
+      },
+      "releaseZips": [],
+      "releaseWorktree": null,
+      "artifacts": [],
+      "documents": [
+        "WAVE2.md",
+        "README.md",
+        "WAVE1.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "slideforge-studio",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "c71ce7d52c1160064d2f6940826c122849bcaa77",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "c71ce7d52c1160064d2f6940826c122849bcaa77",
+        "files": 5,
+        "bytes": 201223
+      },
+      "releaseZips": [
+        {
+          "path": ".local/qa/linkedin.zip",
+          "bytes": 757597
+        },
+        {
+          "path": ".local/qa/red.zip",
+          "bytes": 950572
+        },
+        {
+          "path": ".local/qa/x.zip",
+          "bytes": 690548
+        }
+      ],
+      "releaseWorktree": "wave3-i18n",
+      "artifacts": [
+        {
+          "path": ".local/qa/offline.html",
+          "bytes": 74693
+        },
+        {
+          "path": ".local/qa/deck.pdf",
+          "bytes": 151255
+        },
+        {
+          "path": ".local/qa/hundred-slides.html",
+          "bytes": 543936
+        },
+        {
+          "path": ".local/qa/red.zip",
+          "bytes": 950572
+        },
+        {
+          "path": ".local/qa/linkedin.zip",
+          "bytes": 757597
+        },
+        {
+          "path": ".local/qa/x.zip",
+          "bytes": 690548
+        }
+      ],
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        ".local/qa/wave2-audit.md",
+        ".local/qa/WAVE1_REPORT.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "billcraft-local",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "ab8bffdbf934b2333763992371ce2fd408fbe918",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "ab8bffdbf934b2333763992371ce2fd408fbe918",
+        "files": 6,
+        "bytes": 104859
+      },
+      "releaseZips": [],
+      "releaseWorktree": null,
+      "artifacts": [
+        {
+          "path": "artifacts/001-INV-2026-0001.pdf",
+          "bytes": 6198
+        },
+        {
+          "path": "artifacts/002-QUO-2026-0001.pdf",
+          "bytes": 5776
+        },
+        {
+          "path": "artifacts/003-SOW-2026-0001.pdf",
+          "bytes": 6250
+        },
+        {
+          "path": "artifacts/tax-ledger.csv",
+          "bytes": 269
+        }
+      ],
+      "documents": [
+        "LAUNCH_PLAYBOOK.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "clockwork-isles",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "cebdb5c3d1008d25497c6122e24077fe4ead2fc7",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "cebdb5c3d1008d25497c6122e24077fe4ead2fc7",
+        "files": 4,
+        "bytes": 262424
+      },
+      "releaseZips": [
+        {
+          "path": "release/clockwork-isles-wave2.zip",
+          "bytes": 92578
+        }
+      ],
+      "releaseWorktree": "wave3-i18n",
+      "artifacts": [
+        {
+          "path": "release/clockwork-isles-wave2.zip",
+          "bytes": 92578
+        }
+      ],
+      "documents": [
+        "docs/wave2-audit.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "npc-social-sim",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "a2921910235061b7564b7f18d3c0d8a4d8b16cb5",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "a2921910235061b7564b7f18d3c0d8a4d8b16cb5",
+        "files": 4,
+        "bytes": 254997
+      },
+      "releaseZips": [
+        {
+          "path": "artifacts/Lanternfall-itch.zip",
+          "bytes": 70692
+        }
+      ],
+      "releaseWorktree": "wave2-detective-audit",
+      "artifacts": [
+        {
+          "path": "artifacts/Lanternfall-itch.zip",
+          "bytes": 70692
+        }
+      ],
+      "documents": [
+        "docs/wave2-audit.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "em-wave-lab",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "0ad3328f6252a73a530f9865721444c496f5ed73",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "0ad3328f6252a73a530f9865721444c496f5ed73",
+        "files": 6,
+        "bytes": 167021
+      },
+      "releaseZips": [],
+      "releaseWorktree": null,
+      "artifacts": [],
+      "documents": [
+        "docs/wave2-verification.md",
+        "README.md"
+      ],
+      "note": null
+    },
+    {
+      "slug": "netcraft-sim",
+      "worktree": "wave3-i18n",
+      "branch": "biubiu/wave3-i18n",
+      "commit": "a1ca43f44cfda8bc61062cc0f0e5bee4e76953d7",
+      "clean": true,
+      "build": {
+        "worktree": "wave3-i18n",
+        "commit": "a1ca43f44cfda8bc61062cc0f0e5bee4e76953d7",
+        "files": 3,
+        "bytes": 186280
+      },
+      "releaseZips": [],
+      "releaseWorktree": null,
+      "artifacts": [],
+      "documents": [
+        "docs/wave2-audit.md",
+        "README.md"
+      ],
+      "note": null
+    }
+  ],
+  "trinity": {
+    "bytes": 363271,
+    "sha256": "c22f87dd410c6d377aea3c7314347cd82f4618c901bbfc9903dece6006223c2d"
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="查看十二个 Codex Sprint 项目的本地预览、审计记录与商业化计划。">
+    <meta name="theme-color" content="#101418">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <title>biubiu Sprint Hub | 项目组合</title>
+    <script type="module" crossorigin src="./assets/index-CeG9TEZ1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4QifNxcz.css">
+  </head>
+  <body id="top">
+    <a id="skip-link" class="skip" href="#projects">跳到项目目录</a>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a id="brand-link" class="brand" href="./" aria-label="biubiu Sprint Hub 首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>biubiu <span class="brand-product">Sprint Hub</span></span>
+        </a>
+        <nav id="top-nav" class="top-nav" aria-label="主导航">
+          <a id="nav-projects" href="#projects">项目目录</a>
+          <a id="nav-launch" href="#launch">商业化路线图</a>
+        </nav>
+        <div class="topbar-controls">
+          <span id="mode" class="mode-chip" role="status">正在读取工作树</span>
+          <button
+            type="button"
+            id="lang-toggle"
+            class="button button-lang"
+            data-lang-toggle
+            data-lang="zh"
+            aria-label="切换到 English"
+          >
+            <span class="lang-opt" data-lang-opt="zh" data-active="true">中文</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en" data-active="false">EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="overview" aria-labelledby="page-title">
+        <div class="overview-copy">
+          <h1 id="page-title">Sprint 项目组合</h1>
+          <p id="hero-subtitle">启动原型、核对交付、安排首周发布。</p>
+          <a id="hero-cta" class="button button-primary" href="#projects">浏览项目</a>
+        </div>
+        <div class="coverage" aria-labelledby="coverage-title">
+          <div class="coverage-head">
+            <h2 id="coverage-title">预览可用性</h2>
+            <strong id="coverage-value" class="measurement">… / 12</strong>
+          </div>
+          <div id="coverage-groups" class="coverage-groups" aria-hidden="true"></div>
+          <div class="coverage-foot">
+            <span id="coverage-meta">正在读取构建状态</span>
+            <time id="scan-time" class="measurement"></time>
+          </div>
+        </div>
+      </section>
+      <dl id="kpis-list" class="kpis" aria-label="项目组合指标">
+        <div><dt id="kpi-label-projects">项目总数</dt><dd id="kpi-projects" class="measurement">12</dd></div>
+        <div><dt id="kpi-label-tests">审计测试 + Hub</dt><dd id="kpi-tests" class="measurement">…</dd></div>
+        <div><dt id="kpi-label-commercial">直接商业产品</dt><dd id="kpi-commercial" class="measurement">…</dd></div>
+        <div><dt id="kpi-label-games">itch.io 游戏</dt><dd id="kpi-games" class="measurement">…</dd></div>
+        <div><dt id="kpi-label-labs">硬核实验室</dt><dd id="kpi-labs" class="measurement">…</dd></div>
+        <div><dt id="kpi-label-zips">项目发布 ZIP</dt><dd id="kpi-zips" class="measurement">…</dd></div>
+        <div><dt id="kpi-label-built">可预览构建</dt><dd id="kpi-built" class="measurement">…</dd></div>
+        <div class="kpi-audit"><dt id="kpi-label-audit" class="visually-hidden">双轮审计与双语状态</dt><dd id="kpi-audit"></dd></div>
+      </dl>
+      <section id="projects" class="directory" aria-labelledby="directory-title">
+        <div class="section-heading">
+          <h2 id="directory-title">项目目录</h2>
+          <div class="directory-info">
+            <span id="result-count" role="status"></span>
+            <button type="button" id="refresh" class="button button-quiet" disabled>刷新核验</button>
+          </div>
+        </div>
+        <nav id="category-filters" class="filters" aria-label="按类别筛选"></nav>
+        <div id="project-list" class="project-grid" aria-busy="true"></div>
+        <noscript><p>请启用 JavaScript，以查看构建状态、项目预览和上线清单。</p></noscript>
+      </section>
+      <section id="launch" class="launch" aria-labelledby="launch-title">
+        <div class="section-heading">
+          <h2 id="launch-title">商业化上线矩阵</h2>
+          <button type="button" id="commercial-playbook" class="button button-quiet">商业发布总手册</button>
+        </div>
+        <p class="launch-note"><strong id="launch-note-lead">首周优先收款顺序</strong> <span id="launch-note-body">ShotCraft Pro → Billcraft Local → Slideforge Studio。三站使用 Cloudflare Pages 静态部署和 Lemon Squeezy 收款，随后在 itch.io / Gumroad 上架 Trinity 套装。</span></p>
+        <section class="bundle-panel" aria-labelledby="bundle-title">
+          <div>
+            <h3 id="bundle-title">Indie Game Creator Trinity</h3>
+            <p id="bundle-subtitle">Pixel Forge Studio、Synth SFX Forge 和 Shader Forge Lab 的离线网页套装。</p>
+          </div>
+          <div class="bundle-actions">
+            <a id="bundle-download" class="button button-preview" hidden>下载套装 ZIP</a>
+            <span id="bundle-status" class="state-chip" role="status">正在检查套装</span>
+            <details class="bundle-inspect">
+              <summary id="bundle-inspect-summary">查看套装内容与校验值</summary>
+              <p id="bundle-inspect-desc">包含三款工具的双语静态网页、各自的上线手册，以及双语离线启动与引擎兼容说明。</p>
+              <p id="bundle-digest" class="measurement" hidden></p>
+            </details>
+          </div>
+        </section>
+        <div id="launch-table-scroll" class="table-scroll" tabindex="0" aria-label="首周上线计划">
+          <table class="launch-table" role="table">
+            <caption id="launch-table-caption" class="visually-hidden">首周上线计划（美元）</caption>
+            <thead role="rowgroup"><tr role="row"><th id="col-slot" scope="col">顺位 / 时间</th><th id="col-project" scope="col">项目</th><th id="col-channel" scope="col">发布渠道 / 模式</th><th id="col-price" scope="col">目标价格（USD）</th><th id="col-setup" scope="col">配置工时</th><th id="col-hosting" scope="col">托管预算</th><th id="col-payment" scope="col">支付集成</th></tr></thead>
+            <tbody id="launch-rows" role="rowgroup"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer">
+        <p id="footer-note">总测试数来自项目审计记录与 Hub 审计基线。上线价格和工时为计划估算。</p>
+        <a id="footer-top" href="#top">返回顶部</a>
+      </footer>
+    </main>
+    <dialog id="doc-dialog" aria-labelledby="doc-title">
+      <div class="doc-header">
+        <div><h2 id="doc-title">审计与上线手册</h2><p id="doc-project"></p></div>
+        <form method="dialog"><button id="doc-close" class="button button-quiet" type="submit" autofocus>关闭</button></form>
+      </div>
+      <nav id="doc-files" class="doc-files" aria-label="项目文档"></nav>
+      <p id="doc-status" class="doc-status" role="status"></p>
+      <article id="doc-content" class="markdown"></article>
+    </dialog>
+  </body>
+</html>

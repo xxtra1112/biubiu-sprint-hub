@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14191f">
+    <meta name="description" content="二维电磁波 FDTD 与 HDPE 微波无损检测实验室">
+    <link rel="icon" href="data:,">
+    <title>电磁波实验室 | EM Wave Lab</title>
+    <script type="module" crossorigin src="./assets/index-Dx4BdLHP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BhRRNfac.css">
+  </head>
+  <body>
+    <main class="lab" id="lab">
+      <header class="mast">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div><h1 id="brand-title">电磁波实验室</h1><p id="brand-subtitle">二维 TMz FDTD / 微波无损检测</p></div>
+        </div>
+        <div class="mast-actions">
+          <button type="button" id="lang-toggle" class="lang-toggle" data-lang-toggle aria-label="切换界面语言为英文" title="切换为英文 (EN)">
+            <span class="lang-opt" data-lang-opt="zh" data-active="true">中文</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en" data-active="false">EN</span>
+          </button>
+          <button type="button" id="import" class="quiet">导入 JSON</button>
+          <button type="button" id="export" class="quiet">导出 JSON</button>
+          <input type="file" id="scenario-file" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
+      <section class="experiment" id="experiment-section" aria-label="实验配置">
+        <div class="experiment-title">
+          <label for="preset" id="preset-label">检测试件</label>
+          <select id="preset"></select>
+          <p id="summary"></p>
+        </div>
+        <dl class="instrument-meta">
+          <div><dt id="grid-meta-label">网格</dt><dd id="grid-meta">待测</dd></div>
+          <div><dt id="dx-meta-label">网格间距</dt><dd id="dx-meta">待测</dd></div>
+          <div><dt id="dt-meta-label">时间步长</dt><dd id="dt-meta">待测</dd></div>
+          <div><dt id="freq-meta-label">中心频率</dt><dd id="freq-meta">待测</dd></div>
+        </dl>
+      </section>
+      <p class="notice" id="notice" aria-live="polite" hidden></p>
+      <noscript><p class="notice">启用 JavaScript 后即可运行模拟、编辑材料和采集信号。</p></noscript>
+
+      <div class="bench">
+        <section class="panel wave-panel" aria-labelledby="wave-heading">
+          <header class="panel-heading">
+            <div><h2 id="wave-heading"><span id="wave-heading-text">波场剖面</span> <span class="quantity">E<sub>z</sub></span></h2>
+              <p id="wave-subtitle">材料、发射源与探针</p></div>
+            <div class="field-legend" id="field-legend" aria-label="波场色标">
+              <span id="field-low">−</span><canvas class="field-ramp" id="field-ramp" width="96" height="7" aria-hidden="true"></canvas><span id="field-high">+</span>
+            </div>
+          </header>
+          <div class="wave-stage">
+            <canvas id="wave" class="wave-canvas" tabindex="0" aria-label="实时电场剖面。用方向键定位，按回车应用所选工具"></canvas>
+          </div>
+          <div class="telemetry">
+            <div><span class="run-state" id="run-state">暂停</span><span id="clock">0.000 ns</span></div>
+            <div><span id="coordinate">x / y</span><span id="fps">FPS 待测</span><span id="step-readout">0 步</span></div>
+          </div>
+          <div class="control-bar">
+            <div class="control-group transport">
+              <button type="button" id="play" class="primary"><span id="play-icon" aria-hidden="true"></span><span id="play-label">运行</span></button>
+              <button type="button" id="step" title="前进一个时间步">单步</button>
+              <button type="button" id="reset" title="清空场与探针记录">重置</button>
+            </div>
+            <div class="control-group selectors">
+              <label for="speed"><span id="speed-label">速度</span> <output id="speed-value">6 步/帧</output></label>
+              <input id="speed" type="range" min="1" max="14" value="6" aria-label="每帧目标时间步数">
+              <label class="sr-only" for="palette" id="palette-label">波场色图</label>
+              <select id="palette">
+                <option value="seismic">地震蓝白红</option>
+                <option value="inferno">Inferno 能量</option>
+                <option value="magma">Magma 包络</option>
+              </select>
+            </div>
+          </div>
+          <div class="editor">
+            <div class="editor-tools" id="tools" aria-label="材料刷和标记">
+              <span class="tools-label" id="tools-label">编辑</span>
+              <button type="button" data-tool="inspect" aria-pressed="true"><span class="tool-label">查看</span></button>
+              <button type="button" data-tool="air" aria-pressed="false"><i class="swatch air"></i><span class="tool-label">空气</span></button>
+              <button type="button" data-tool="hdpe" aria-pressed="false"><i class="swatch hdpe"></i><span class="tool-label">HDPE</span></button>
+              <button type="button" data-tool="void" aria-pressed="false"><i class="swatch void"></i><span class="tool-label">空洞</span></button>
+              <button type="button" data-tool="water" aria-pressed="false"><i class="swatch water"></i><span class="tool-label">水分</span></button>
+              <button type="button" data-tool="moistPE" aria-pressed="false" title="高含水 PE，单极 Debye"><i class="swatch water"></i><span class="tool-label">湿 PE</span></button>
+              <button type="button" data-tool="wetSoil" aria-pressed="false" title="湿土，单极 Debye"><span class="tool-label">湿土</span></button>
+              <button type="button" data-tool="debyeWater" aria-pressed="false" title="约 25 °C 水，单极 Debye"><i class="swatch water"></i><span class="tool-label">色散水</span></button>
+              <button type="button" data-tool="metal" aria-pressed="false"><i class="swatch metal"></i><span class="tool-label">金属</span></button>
+              <button type="button" data-tool="erase" aria-pressed="false" title="移除自定义笔迹，恢复预设材料"><span class="tool-label">橡皮</span></button>
+              <button type="button" data-tool="source" aria-pressed="false" title="放置点源，替换当前发射源"><span class="tool-label">源</span></button>
+              <button type="button" data-tool="probe" aria-pressed="false" title="添加或移除接收探针"><span class="tool-label">探针</span></button>
+            </div>
+            <label for="brush"><span id="brush-label">半径</span> <input id="brush" type="range" min="1" max="16" value="5"><output id="brush-value">5 格</output></label>
+          </div>
+        </section>
+
+        <aside class="diagnostics" id="diagnostics-aside" aria-label="实时信号诊断">
+          <section class="panel trace-panel" aria-labelledby="trace-heading">
+            <header class="panel-heading">
+              <div><h2 id="trace-heading">A 扫信号</h2><p id="trace-subtitle">时域波形与 Hilbert 包络</p></div>
+              <label class="sr-only" for="probe" id="probe-label">选择信号道</label><select id="probe"></select>
+            </header>
+            <div class="plot-legend"><span class="trace-key">E<sub>z</sub></span><span class="envelope-key" id="envelope-key">包络</span><span class="cursor-key" id="cursor-key">回波游标</span></div>
+            <canvas id="ascan" class="line-canvas" aria-label="A 扫电场和包络，横轴时间，单位纳秒"></canvas>
+            <dl class="reading-bar">
+              <div><dt id="a-tof-label">飞行时间</dt><dd id="a-tof">待测</dd></div>
+              <div><dt id="a-depth-label">估测深度</dt><dd id="a-depth">待测</dd></div>
+              <div><dt id="a-snr-label">峰值 / 噪声</dt><dd id="a-snr">待测</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel spectrum-panel" aria-labelledby="spectrum-heading">
+            <header class="panel-heading">
+              <div><h2 id="spectrum-heading">频谱</h2><p id="spectrum-subtitle">单边 FFT 幅值</p></div>
+              <label class="sr-only" for="window" id="window-label">FFT 窗函数</label>
+              <select id="window"><option value="hann">Hann 窗</option><option value="hamming">Hamming 窗</option><option value="blackman">Blackman 窗</option></select>
+            </header>
+            <canvas id="spectrum" class="line-canvas spectrum-canvas" aria-label="实时 FFT 幅值谱，横轴频率，单位 GHz"></canvas>
+            <div class="spectrum-readout"><span id="dominant-frequency-label">主频</span><output id="dominant-frequency">待测</output></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel survey" aria-labelledby="survey-heading">
+        <header class="panel-heading survey-heading">
+          <div><h2 id="survey-heading">B 扫与偏移成像</h2><p id="survey-plan"></p></div>
+          <div class="survey-actions">
+            <label for="background"><span id="background-label">视图</span> <select id="background"><option value="none">原始 B 扫</option><option value="reference">健康参考差分</option><option value="mean">横向均值差分</option><option value="kirchhoff">Kirchhoff 偏移</option><option value="stolt">Stolt f-k 偏移</option></select></label>
+            <label for="gain"><span id="gain-label">时间增益</span> <select id="gain"><option value="0">0 dB/ns</option><option value="12">12 dB/ns</option><option value="24">24 dB/ns</option></select></label>
+            <button type="button" class="primary" id="sweep">生成 B 扫</button>
+          </div>
+        </header>
+        <div class="survey-settings">
+          <label for="velocity" id="velocity-label">背景波速</label>
+          <input id="velocity" type="range" min="25" max="299.7" step="0.1" value="197.7">
+          <output for="velocity" id="velocity-value">197.7 mm/ns</output>
+          <div class="export-actions">
+            <button type="button" id="report" disabled>导出检测报告</button>
+            <button type="button" id="dataset" disabled>导出数据集 ZIP</button>
+          </div>
+        </div>
+        <div class="survey-body">
+          <div class="radar-stage">
+            <canvas id="radar" class="radar-canvas" tabindex="0" aria-label="B 扫雷达图。左、右键切换信号道，上、下键移动时间游标"></canvas>
+            <canvas id="migration" class="radar-canvas" tabindex="0" aria-label="偏移图，横轴为横向位置，纵轴为壁内深度。方向键移动游标" hidden></canvas>
+            <div class="radar-empty" id="radar-empty"><span id="radar-empty-title">等待采集</span><p id="radar-empty-hint">生成雷达图后，点击图中任一点查看对应 A 扫。</p></div>
+            <progress id="scan-progress" aria-label="B 扫采集进度" max="1" value="0" hidden></progress>
+          </div>
+          <div class="survey-reading">
+            <h3 id="b-heading">最强门内回波</h3>
+            <dl>
+              <div><dt id="b-x-label">横向位置</dt><dd id="b-x">待测</dd></div>
+              <div><dt id="b-depth-label">壁内估测深度</dt><dd id="b-depth">待测</dd></div>
+              <div><dt id="b-tof-label">飞行时间</dt><dd id="b-tof">待测</dd></div>
+              <div><dt id="b-amplitude-label">回波 / 入射幅比</dt><dd id="b-gamma">待测</dd></div>
+            </dl>
+            <p id="scan-status" aria-live="polite">尚未采集</p>
+            <div id="focus-peaks" class="focus-peaks" aria-label="聚焦候选"></div>
+            <output id="radar-cursor">待测</output>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
